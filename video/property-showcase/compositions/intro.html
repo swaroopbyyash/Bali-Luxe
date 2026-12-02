@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      overflow: hidden;
+      --accentColor: #DFFF4F;
+    }
+    .intro-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-line {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      opacity: 0;
+    }
+    .brand-name {
+      font-family: 'Inter', sans-serif;
+      font-size: 52px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      text-align: center;
+    }
+    .brand-name em {
+      color: var(--accentColor, #DFFF4F);
+      font-style: normal;
+    }
+    .brand-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.66);
+      margin-top: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1080" data-height="1920">
+    <div class="intro-stage">
+      <div class="brand-line" id="intro-brand-line" data-layout-ignore>Bali Real Estate</div>
+      <div class="brand-name" id="intro-brand">BALI<br><em>LUXE</em></div>
+      <div class="brand-sub" id="intro-sub" data-layout-ignore>Premium Property Collection</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Fade out intro scene
+    tl.to('#root', { opacity: 0, duration: 0.5, ease: 'power2.inOut' }, 1.5);
+
+    // Brand name is already on screen at frame 0 (thumbnail rule) — it settles, not enters
+    tl.fromTo('#intro-brand-line', { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0);
+    tl.fromTo('#intro-brand', { scale: 0.94, filter: 'blur(6px)' }, { scale: 1, filter: 'blur(0px)', duration: 0.7, ease: 'power3.out' }, 0.1);
+    tl.fromTo('#intro-sub', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 0.55);
+
+    window.__timelines["intro"] = tl;
+  </script>
+</template>
+</html>

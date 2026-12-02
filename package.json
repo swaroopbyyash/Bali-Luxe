@@ -1,0 +1,37 @@
+{
+  "name": "bali-luxe",
+  "version": "1.0.0",
+  "description": "Bali Luxe villas and real estate platform",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "db:test": "node scripts/test-db.mjs",
+    "db:seed": "node scripts/seed-db.mjs",
+    "db:backup": "node scripts/backup-db.mjs",
+    "blog:seed": "node scripts/seed-blogs.mjs",
+    "cloudinary:sync": "node scripts/sync-cloudinary.mjs",
+    "verify:sync": "node scripts/verify-sync.mjs",
+    "test:upload": "node scripts/test-upload-optimization.mjs",
+    "test:security": "node scripts/test-likes-auth-blogs.mjs"
+  },
+  "dependencies": {
+    "@radix-ui/react-accordion": "^1.3.1",
+    "cloudinary": "^2.11.0",
+    "dotenv": "^16.4.7",
+    "embla-carousel-autoplay": "^8.6.0",
+    "embla-carousel-react": "^8.6.0",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.27",
+    "lucide-react": "^1.16.0",
+    "mongodb": "^6.12.0",
+    "next": "^15.1.0",
+    "next-cloudinary": "^6.16.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sharp": "^0.35.5",
+    "three": "^0.187.0",
+    "vanta": "^0.5.24"
+  }
+}

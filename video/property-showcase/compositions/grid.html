@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html>
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      overflow: hidden;
+      --accentColor: #DFFF4F;
+    }
+
+    /* 2×2 Grid */
+    .grid-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .grid-cell {
+      position: absolute;
+      overflow: hidden;
+    }
+    .grid-cell.tl { top: 0; left: 0; width: 50%; height: 50%; }
+    .grid-cell.tr { top: 0; right: 0; width: 50%; height: 50%; }
+    .grid-cell.bl { bottom: 0; left: 0; width: 50%; height: 50%; }
+    .grid-cell.br { bottom: 0; right: 0; width: 50%; height: 50%; }
+
+    .cell-img {
+      position: absolute;
+      width: 108%;
+      height: 108%;
+      object-fit: cover;
+      will-change: transform;
+      transform-origin: center center;
+    }
+
+    /* Gap lines */
+    .gap-h {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #000;
+      transform: translateY(-50%);
+      z-index: 3;
+    }
+    .gap-v {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #000;
+      transform: translateX(-50%);
+      z-index: 3;
+    }
+
+    /* Gradient overlay for text legibility */
+    .gradient-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      background: linear-gradient(transparent 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0.92) 100%);
+      z-index: 5;
+      opacity: 0;
+    }
+
+    /* Text card */
+    .text-card {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      padding: 60px 48px;
+      opacity: 0;
+    }
+    .text-card .location {
+      font-family: 'Inter', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      transform: translateY(20px);
+    }
+    .text-card .tagline {
+      font-family: 'Inter', sans-serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.5);
+      margin-top: 6px;
+      letter-spacing: 0.02em;
+      transform: translateY(15px);
+    }
+    .text-card .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .text-card .price {
+      font-family: 'Inter', sans-serif;
+      font-size: 58px;
+      font-weight: 900;
+      color: var(--accentColor, #DFFF4F);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      transform: translateY(20px);
+    }
+    .text-card .mgl {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.66);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      padding: 5px 14px;
+      border-radius: 100px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transform: translateY(20px);
+    }
+    .text-card .specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .spec-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 16px;
+      border-radius: 100px;
+      border: 1.5px solid var(--accentColor, #DFFF4F);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accentColor, #DFFF4F);
+      background: rgba(223, 255, 79, 0.06);
+      transform: translateY(15px);
+    }
+    .tenure-row {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      transform: translateY(10px);
+    }
+    .tenure-pill {
+      padding: 6px 16px;
+      border-radius: 100px;
+      background: var(--accentColor, #DFFF4F);
+      color: #000;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    /* ---- Phase 2: second set ---- */
+    .cell-b {
+      opacity: 0;
+    }
+    .cell-b .cell-img {
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="grid" data-width="1080" data-height="1920">
+    <div class="grid-stage">
+      <!-- Grid gap lines -->
+      <div class="gap-h"></div>
+      <div class="gap-v"></div>
+
+        <!-- CELL A: top-left -->
+      <div class="grid-cell tl" data-layout-allow-overflow>
+        <img class="cell-img" id="img-a-tl" src="assets/villa-1.webp" alt="">
+      </div>
+      <!-- CELL A: top-right -->
+      <div class="grid-cell tr" data-layout-allow-overflow>
+        <img class="cell-img" id="img-a-tr" src="assets/villa-2.webp" alt="">
+      </div>
+      <!-- CELL A: bottom-left -->
+      <div class="grid-cell bl" data-layout-allow-overflow>
+        <img class="cell-img" id="img-a-bl" src="assets/villa-3.webp" alt="">
+      </div>
+      <!-- CELL A: bottom-right -->
+      <div class="grid-cell br" data-layout-allow-overflow>
+        <img class="cell-img" id="img-a-br" src="assets/villa-4.webp" alt="">
+      </div>
+
+      <!-- CELL B: top-left (second set) -->
+      <div class="grid-cell tl cell-b" data-layout-allow-overflow>
+        <img class="cell-img" src="assets/villa-5.webp" alt="">
+      </div>
+      <!-- CELL B: top-right (second set) -->
+      <div class="grid-cell tr cell-b" data-layout-allow-overflow>
+        <img class="cell-img" src="assets/villa-6.webp" alt="">
+      </div>
+      <!-- CELL B: bottom-left (second set) -->
+      <div class="grid-cell bl cell-b" data-layout-allow-overflow>
+        <img class="cell-img" src="assets/villa-7.webp" alt="">
+      </div>
+      <!-- CELL B: bottom-right (second set) -->
+      <div class="grid-cell br cell-b" data-layout-allow-overflow>
+        <img class="cell-img" src="assets/villa-8.webp" alt="">
+      </div>
+
+      <!-- Gradient -->
+      <div class="gradient-fade" id="gradient"></div>
+
+      <!-- Text Card -->
+      <div class="text-card" id="text-card" data-layout-allow-caption-zone>
+        <div class="location" id="el-location">Pecatu, South Bali</div>
+        <div class="tagline" id="el-tagline">Off Plan · Villa</div>
+        <div class="price-row">
+          <div class="price" id="el-price">IDR 5.1B</div>
+          <div class="mgl" id="el-mgl">MDL865</div>
+        </div>
+        <div class="specs" data-layout-ignore>
+          <div class="spec-chip">
+            <svg viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1"/></svg>
+            <span>1 Bedroom</span>
+          </div>
+          <div class="spec-chip">
+            <svg viewBox="0 0 24 24"><path d="M4 12h4m4 0h10M6 8v8m4-4v8m4-4v8m4-4v8"/></svg>
+            <span>1 Bathroom</span>
+          </div>
+        </div>
+        <div class="tenure-row" data-layout-ignore>
+          <div class="tenure-pill">Leasehold · 25 years</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // --- Variables ---
+    const vars = window.__hyperframes ? window.__hyperframes.getVariables() : {};
+    const V = {
+      location: vars.location || 'Pecatu, South Bali',
+      tagline: vars.tagline || 'Off Plan · Villa',
+      price: vars.price || 'IDR 5.1B',
+      mgl: vars.mgl || 'MDL865',
+      bedrooms: vars.bedrooms || '1 Bedroom',
+      bathrooms: vars.bathrooms || '1 Bathroom',
+      tenure: vars.tenure || 'Leasehold · 25 years',
+    };
+
+    // Apply vars to DOM
+    document.getElementById('el-location').textContent = V.location;
+    document.getElementById('el-tagline').textContent = V.tagline;
+    document.getElementById('el-price').textContent = V.price;
+    document.getElementById('el-mgl').textContent = V.mgl;
+    document.querySelectorAll('.spec-chip span').forEach((el, i) => {
+      el.textContent = [V.bedrooms, V.bathrooms][i] || '';
+    });
+    document.querySelector('.tenure-pill').textContent = V.tenure;
+
+    const tl = gsap.timeline({ paused: true });
+
+    // Grid cells A (the 4 main images)
+    const cellsA = ['#img-a-tl', '#img-a-tr', '#img-a-bl', '#img-a-br'];
+    const cellsB = document.querySelectorAll('.cell-b');
+    const bImages = cellsB.map(c => c.querySelector('.cell-img'));
+
+    // ─── PHASE 1: Cells A fade in with Ken Burns (0.3 – 1.6s) ───
+    cellsA.forEach((sel, i) => {
+      const img = document.querySelector(sel);
+      const origins = ['50% 50%', '30% 30%', '70% 30%', '30% 70%'];
+      img.style.transformOrigin = origins[i];
+
+      // Staggered reveal + Ken Burns zoom
+      tl.fromTo(img,
+        { scale: 1.15, opacity: 0 },
+        { scale: 1.05, opacity: 1, duration: 1.2, ease: 'power2.out' },
+        0.3 + i * 0.12
+      );
+
+      // Slow continuous Ken Burns push
+      tl.to(img,
+        { scale: 1.18, duration: 8, ease: 'none' },
+        1.5 + i * 0.1
+      );
+    });
+
+    // ─── PHASE 2: Text card entrance (1.4 – 2.2s) ───
+    tl.to('#gradient', { opacity: 1, duration: 0.8, ease: 'power2.out' }, 1.3);
+
+    const textEls = ['#el-location', '#el-tagline', '.price-row', '.specs', '.tenure-row'];
+    textEls.forEach((sel, i) => {
+      const el = document.querySelector(sel);
+      tl.fromTo(el,
+        { opacity: 0, y: 25, filter: 'blur(4px)' },
+        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.5, ease: 'power3.out' },
+        1.4 + i * 0.1
+      );
+    });
+    tl.to('#text-card', { opacity: 1, duration: 0.1 }, 1.4);
+
+    // ─── PHASE 3: Morph transition to cell B (5.5 – 7.2s) ───
+    // Cell B images start hidden
+    bImages.forEach(img => {
+      img.style.transformOrigin = '50% 50%';
+      gsap.set(img, { scale: 1.08, opacity: 0 });
+    });
+
+    // Fade out text card during transition
+    tl.to('#text-card', { opacity: 0, duration: 0.4, ease: 'power2.inOut' }, 5.2);
+    tl.to('#gradient', { opacity: 0.6, duration: 0.4, ease: 'power2.inOut' }, 5.2);
+
+    // Crossfade: cell A fades out, cell B fades in
+    cellsA.forEach((sel, i) => {
+      const img = document.querySelector(sel);
+      tl.to(img, { opacity: 0, scale: 1.22, duration: 1.0, ease: 'power2.inOut' }, 5.5 + i * 0.08);
+    });
+
+    cellsB.forEach((cell, i) => {
+      tl.to(cell, { opacity: 1, duration: 1.0, ease: 'power2.inOut' }, 5.6 + i * 0.06);
+    });
+
+    bImages.forEach((img, i) => {
+      tl.to(img, { opacity: 1, scale: 1.06, duration: 1.2, ease: 'power2.out' }, 5.7 + i * 0.06);
+    });
+
+    // ─── PHASE 4: Text card re-entrance (7.0 – 7.8s) ───
+    tl.to('#gradient', { opacity: 1, duration: 0.6, ease: 'power2.out' }, 6.9);
+    tl.to('#text-card', { opacity: 1, duration: 0.1 }, 6.9);
+
+    textEls.forEach((sel, i) => {
+      const el = document.querySelector(sel);
+      tl.fromTo(el,
+        { opacity: 0, y: 20, filter: 'blur(4px)' },
+        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.5, ease: 'power3.out' },
+        7.0 + i * 0.08
+      );
+    });
+
+    // ─── PHASE 5: Subtle zoom on cell B throughout hold ───
+    bImages.forEach((img, i) => {
+      tl.to(img, { scale: 1.18, duration: 5, ease: 'none' }, 8.0 + i * 0.05);
+    });
+
+    // ─── PHASE 6: Exit fade to black (local 12.3 – 13.3s, ends just inside the 13.5s slot) ───
+    tl.to('#gradient', { opacity: 0, duration: 0.6, ease: 'power2.inOut' }, 12.3);
+    tl.to('#text-card', { opacity: 0, y: 20, duration: 0.6, ease: 'power3.in' }, 12.4);
+    cellsB.forEach((cell, i) => {
+      tl.to(cell, { opacity: 0, duration: 0.6, ease: 'power2.in' }, 12.5 + i * 0.06);
+    });
+
+    window.__timelines["grid"] = tl;
+  </script>
+</template>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html>
+  <template>
+    <style>
+      #root {
+        position: absolute;
+        inset: 0;
+        background: #000000;
+        overflow: hidden;
+        --accentColor: #DFFF4F;
+      }
+      .intro-stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .lockup {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+      }
+      .brand-wrap {
+        overflow: hidden;
+      }
+      .brand-text {
+        font-family: 'Inter', sans-serif;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #ffffff;
+        line-height: 1.25;
+        text-align: right;
+      }
+      .divider {
+        width: 1.5px;
+        height: 44px;
+        background: rgba(255, 255, 255, 0.28);
+        transform-origin: center center;
+      }
+      .badge-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        overflow: hidden;
+      }
+      .badge-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--accentColor, #DFFF4F);
+        flex-shrink: 0;
+      }
+      .badge-text {
+        font-family: 'Inter', sans-serif;
+        font-size: 21px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #ffffff;
+        line-height: 1.25;
+      }
+    </style>
+
+    <div
+      id="root"
+      data-composition-id="intro"
+      data-width="1080"
+      data-height="1350"
+    >
+      <div class="intro-stage">
+        <div id="intro-lockup" class="lockup clip" data-start="0" data-duration="1.7">
+          <div class="brand-wrap">
+            <div id="intro-brand" class="brand-text" data-var-text="brandName">BALI LUXE</div>
+          </div>
+          <div id="intro-divider" class="divider"></div>
+          <div class="badge-wrap">
+            <div id="intro-dot" class="badge-dot"></div>
+            <div id="intro-badge" class="badge-text" data-var-text="badgeText">NEW LISTING</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Frame 0 starts visible (thumbnail rule) with gentle settle
+      tl.fromTo(
+        "#intro-lockup",
+        { scale: 0.96, opacity: 1 },
+        { scale: 1, opacity: 1, duration: 0.55, ease: "power4.out" },
+        0
+      );
+
+      // Silky staggered exit before hero card scales in
+      tl.fromTo(
+        "#intro-brand",
+        { y: 0, opacity: 1, filter: "blur(0px)" },
+        { y: -16, opacity: 0, filter: "blur(5px)", duration: 0.55, ease: "power3.inOut" },
+        0.80
+      );
+      tl.fromTo(
+        "#intro-divider",
+        { scaleY: 1, opacity: 1 },
+        { scaleY: 0, opacity: 0, duration: 0.45, ease: "power3.inOut" },
+        0.86
+      );
+      tl.fromTo(
+        "#intro-badge",
+        { y: 0, opacity: 1, filter: "blur(0px)" },
+        { y: -16, opacity: 0, filter: "blur(5px)", duration: 0.55, ease: "power3.inOut" },
+        0.90
+      );
+      tl.fromTo(
+        "#intro-dot",
+        { scale: 1, opacity: 1 },
+        { scale: 0, opacity: 0, duration: 0.40, ease: "power2.inOut" },
+        0.98
+      );
+
+      window.__timelines["intro"] = tl;
+    </script>
+  </template>
+</html>

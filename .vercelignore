@@ -1,0 +1,14 @@
+# Vercel upload exclusions — keep the app's real files, drop secrets & dev-only assets
+# (Vercel already ignores node_modules/ .next/ out/ build/ dist/ *.log .DS_Store automatically)
+
+# Secrets — these live in the Vercel dashboard as env vars, never in the upload
+.env
+.env*.local
+content/.admin-auth.json
+
+# Dev-only / unused-by-build directories
+video/
+cook/
+backups/
+graphify-out/
+plans/

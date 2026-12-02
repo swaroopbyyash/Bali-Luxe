@@ -1,0 +1,11 @@
+[
+  {
+    "_id": "3dab0677f5c10dfcbfd448db",
+    "kind": "newsletter",
+    "source": "qa_check",
+    "name": "Guest Subscriber",
+    "email": "qa-test@example.com",
+    "phone": null,
+    "createdAt": "2026-11-30T17:40:26.116Z"
+  }
+]

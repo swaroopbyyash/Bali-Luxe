@@ -1,0 +1,875 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 8,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 2 matching img entries with the same source/start/duration.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/yash/Code/Bali luxe/video/bento-showcase/compositions/bento.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "4 tl.fromTo() calls target \"#bento-hero\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#bento-hero",
+        "dataAttributes": {},
+        "sourceFile": "/Users/yash/Code/Bali luxe/video/bento-showcase/compositions/bento.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "4 tl.fromTo() calls target \"#bento-grid\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#bento-grid",
+        "dataAttributes": {},
+        "sourceFile": "/Users/yash/Code/Bali luxe/video/bento-showcase/compositions/bento.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 1.25s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#card-bl\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#card-bl",
+        "dataAttributes": {},
+        "sourceFile": "/Users/yash/Code/Bali luxe/video/bento-showcase/compositions/bento.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 1.9s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#card-br\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#card-br",
+        "dataAttributes": {},
+        "sourceFile": "/Users/yash/Code/Bali luxe/video/bento-showcase/compositions/bento.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 2.02s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#bento-pager\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#bento-pager",
+        "dataAttributes": {},
+        "sourceFile": "/Users/yash/Code/Bali luxe/video/bento-showcase/compositions/bento.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 2.25s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#bento-3d-canvas\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#bento-3d-canvas",
+        "dataAttributes": {},
+        "sourceFile": "/Users/yash/Code/Bali luxe/video/bento-showcase/compositions/bento.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 6.68s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 446 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/yash/Code/Bali luxe/video/bento-showcase/compositions/bento.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 4
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "16.7",
+          "data-width": "1080",
+          "data-height": "1350",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1350
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50396/",
+        "line": 44
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 9,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 0.928,
+        "selector": "#intro-brand",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 333.38,
+          "top": 655.52,
+          "right": 490.52,
+          "bottom": 685.52,
+          "width": 157.14,
+          "height": 30
+        },
+        "containerSelector": "div.brand-wrap",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 333.38,
+          "top": 660,
+          "right": 490.52,
+          "bottom": 690,
+          "width": 157.14,
+          "height": 30
+        },
+        "overflow": {
+          "top": 4.48
+        },
+        "dataAttributes": {
+          "data-var-text": "brandName"
+        },
+        "sourceFile": "compositions/intro.html",
+        "bbox": {
+          "x": 333.38,
+          "y": 655.52,
+          "width": 157.14,
+          "height": 30
+        },
+        "firstSeen": 0.928,
+        "lastSeen": 0.928,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0.928
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 2.783,
+        "selector": "#img-tl-a",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 32.44,
+          "top": 29.73,
+          "right": 618.95,
+          "bottom": 578.27,
+          "width": 586.51,
+          "height": 548.53
+        },
+        "containerSelector": "#card-tl",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 47.83,
+          "top": 44.13,
+          "right": 603.56,
+          "bottom": 563.87,
+          "width": 555.72,
+          "height": 519.74
+        },
+        "overflow": {
+          "left": 15.39,
+          "right": 15.39,
+          "top": 14.4,
+          "bottom": 14.4
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "img-tl-a",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/bento.html",
+        "bbox": {
+          "x": 32.44,
+          "y": 29.73,
+          "width": 586.51,
+          "height": 548.53
+        },
+        "firstSeen": 2.783,
+        "lastSeen": 6.494,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.783,
+          4.639,
+          6.494
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 2.783,
+        "selector": "#img-bl-a",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 33.58,
+          "top": 566.56,
+          "right": 474.42,
+          "bottom": 977.44,
+          "width": 440.84,
+          "height": 410.88
+        },
+        "containerSelector": "#card-bl",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 48,
+          "top": 580,
+          "right": 460,
+          "bottom": 964,
+          "width": 412,
+          "height": 384
+        },
+        "overflow": {
+          "left": 14.42,
+          "right": 14.42,
+          "top": 13.44,
+          "bottom": 13.44
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "img-bl-a",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/bento.html",
+        "bbox": {
+          "x": 33.58,
+          "y": 566.56,
+          "width": 440.84,
+          "height": 410.88
+        },
+        "firstSeen": 2.783,
+        "lastSeen": 6.494,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.783,
+          4.639,
+          6.494
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 4.639,
+        "selector": "#img-tr-a",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 613.9,
+          "top": 36.3,
+          "right": 1038.1,
+          "bottom": 571.7,
+          "width": 424.2,
+          "height": 535.39
+        },
+        "containerSelector": "#card-tr",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 620,
+          "top": 44,
+          "right": 1032,
+          "bottom": 564,
+          "width": 412,
+          "height": 520
+        },
+        "overflow": {
+          "left": 6.1,
+          "right": 6.1,
+          "top": 7.7,
+          "bottom": 7.7
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "img-tr-a",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/bento.html",
+        "bbox": {
+          "x": 613.9,
+          "y": 36.3,
+          "width": 424.2,
+          "height": 535.39
+        },
+        "firstSeen": 4.639,
+        "lastSeen": 6.494,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4.639,
+          6.494
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 4.639,
+        "selector": "#img-br-a",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 470.16,
+          "top": 575.97,
+          "right": 1037.84,
+          "bottom": 968.03,
+          "width": 567.68,
+          "height": 392.06
+        },
+        "containerSelector": "#card-br",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 476,
+          "top": 580,
+          "right": 1032,
+          "bottom": 964,
+          "width": 556,
+          "height": 384
+        },
+        "overflow": {
+          "left": 5.84,
+          "right": 5.84,
+          "top": 4.03,
+          "bottom": 4.03
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "img-br-a",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/bento.html",
+        "bbox": {
+          "x": 470.16,
+          "y": 575.97,
+          "width": 567.68,
+          "height": 392.06
+        },
+        "firstSeen": 4.639,
+        "lastSeen": 6.494,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4.639,
+          6.494
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10.206,
+        "selector": "#img-tr-b",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 608.73,
+          "top": 29.78,
+          "right": 1043.27,
+          "bottom": 578.22,
+          "width": 434.54,
+          "height": 548.44
+        },
+        "containerSelector": "#card-tr",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 620,
+          "top": 44,
+          "right": 1032,
+          "bottom": 564,
+          "width": 412,
+          "height": 520
+        },
+        "overflow": {
+          "left": 11.27,
+          "right": 11.27,
+          "top": 14.22,
+          "bottom": 14.22
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "img-tr-b",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/bento.html",
+        "bbox": {
+          "x": 608.73,
+          "y": 29.78,
+          "width": 434.54,
+          "height": 548.44
+        },
+        "firstSeen": 10.206,
+        "lastSeen": 12.061,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.206,
+          12.061
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10.206,
+        "selector": "#img-br-b",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 460.79,
+          "top": 569.5,
+          "right": 1047.21,
+          "bottom": 974.5,
+          "width": 586.41,
+          "height": 405
+        },
+        "containerSelector": "#card-br",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 476,
+          "top": 580,
+          "right": 1032,
+          "bottom": 964,
+          "width": 556,
+          "height": 384
+        },
+        "overflow": {
+          "left": 15.21,
+          "right": 15.21,
+          "top": 10.5,
+          "bottom": 10.5
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "img-br-b",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/bento.html",
+        "bbox": {
+          "x": 460.79,
+          "y": 569.5,
+          "width": 586.41,
+          "height": 405
+        },
+        "firstSeen": 10.206,
+        "lastSeen": 12.061,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.206,
+          12.061
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 12.061,
+        "selector": "#img-tl-b",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 37.46,
+          "top": 34.15,
+          "right": 614.54,
+          "bottom": 573.85,
+          "width": 577.07,
+          "height": 539.71
+        },
+        "containerSelector": "#card-tl",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 48,
+          "top": 44,
+          "right": 604,
+          "bottom": 564,
+          "width": 556,
+          "height": 520
+        },
+        "overflow": {
+          "left": 10.54,
+          "right": 10.54,
+          "top": 9.85,
+          "bottom": 9.85
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "img-tl-b",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/bento.html",
+        "bbox": {
+          "x": 37.46,
+          "y": 34.15,
+          "width": 577.07,
+          "height": 539.71
+        },
+        "firstSeen": 12.061,
+        "lastSeen": 12.061,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.061
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 12.061,
+        "selector": "#img-bl-b",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 40.19,
+          "top": 572.72,
+          "right": 467.81,
+          "bottom": 971.28,
+          "width": 427.61,
+          "height": 398.55
+        },
+        "containerSelector": "#card-bl",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 48,
+          "top": 580,
+          "right": 460,
+          "bottom": 964,
+          "width": 412,
+          "height": 384
+        },
+        "overflow": {
+          "left": 7.81,
+          "right": 7.81,
+          "top": 7.28,
+          "bottom": 7.28
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "img-bl-b",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/bento.html",
+        "bbox": {
+          "x": 40.19,
+          "y": 572.72,
+          "width": 427.61,
+          "height": 398.55
+        },
+        "firstSeen": 12.061,
+        "lastSeen": 12.061,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.061
+        ]
+      }
+    ],
+    "duration": 16.7,
+    "samples": [
+      0.928,
+      2.783,
+      4.639,
+      6.494,
+      8.35,
+      10.206,
+      12.061,
+      13.917,
+      15.772
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 9,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.928,
+      4.639,
+      8.35,
+      12.061,
+      15.772
+    ],
+    "checked": 25,
+    "passed": 25
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"NEW LISTING\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "NEW LISTING",
+        "selector": "#intro-badge",
+        "dataAttributes": {},
+        "sourceFile": "compositions/intro.html",
+        "bbox": {
+          "x": 575.54,
+          "y": 662.4,
+          "width": 162.82,
+          "height": 24
+        },
+        "time": 0,
+        "times": [
+          0,
+          0
+        ],
+        "fontPx": 20.16,
+        "floorPx": 28,
+        "seconds": 1.122,
+        "elements": [
+          {
+            "selector": "#intro-badge",
+            "text": "NEW LISTING",
+            "fontPx": 20.16,
+            "time": 0,
+            "seconds": 1.122
+          },
+          {
+            "selector": "#intro-brand",
+            "text": "BALI LUXE",
+            "fontPx": 23.04,
+            "time": 0,
+            "seconds": 0.997
+          }
+        ]
+      },
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 17 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, the smallest \"1 Bedroom\" at 15 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "1 Bedroom",
+        "selector": "#pill-beds",
+        "dataAttributes": {},
+        "sourceFile": "compositions/bento.html",
+        "bbox": {
+          "x": 97.5,
+          "y": 1107.47,
+          "width": 76.29,
+          "height": 19.25
+        },
+        "time": 2.493,
+        "times": [
+          2.243,
+          2.493,
+          2.493,
+          2.617,
+          2.742
+        ],
+        "fontPx": 15.4,
+        "floorPx": 28,
+        "seconds": 12.213,
+        "elements": [
+          {
+            "selector": "#pill-beds",
+            "text": "1 Bedroom",
+            "fontPx": 15.4,
+            "time": 2.493,
+            "seconds": 12.213
+          },
+          {
+            "selector": "#pill-baths",
+            "text": "1 Bathroom",
+            "fontPx": 15.4,
+            "time": 2.493,
+            "seconds": 12.213
+          },
+          {
+            "selector": "#pill-code",
+            "text": "MDL865",
+            "fontPx": 15.58,
+            "time": 2.617,
+            "seconds": 12.089
+          },
+          {
+            "selector": "#pill-tenure",
+            "text": "Leasehold | 25 years",
+            "fontPx": 15.65,
+            "time": 2.742,
+            "seconds": 11.964
+          },
+          {
+            "selector": "#info-tagline",
+            "text": "Off Plan | Villa",
+            "fontPx": 19,
+            "time": 2.243,
+            "seconds": 12.463
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"NEW LISTING\" at 21 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "NEW LISTING",
+        "selector": "#outro-badge",
+        "dataAttributes": {},
+        "sourceFile": "compositions/outro.html",
+        "bbox": {
+          "x": 577.02,
+          "y": 664.63,
+          "width": 169.61,
+          "height": 25
+        },
+        "time": 15.204,
+        "times": [
+          15.08,
+          15.204
+        ],
+        "fontPx": 20.82,
+        "floorPx": 28,
+        "seconds": 1.372,
+        "elements": [
+          {
+            "selector": "#outro-badge",
+            "text": "NEW LISTING",
+            "fontPx": 20.82,
+            "time": 15.204,
+            "seconds": 1.372
+          },
+          {
+            "selector": "#outro-brand",
+            "text": "BALI LUXE",
+            "fontPx": 23.8,
+            "time": 15.08,
+            "seconds": 1.496
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 134
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

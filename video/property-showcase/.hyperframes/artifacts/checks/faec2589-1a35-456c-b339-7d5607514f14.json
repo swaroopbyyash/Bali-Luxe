@@ -1,0 +1,313 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 3
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#el-location",
+        "dataAttributes": {},
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": 48,
+          "y": 1591.41,
+          "width": 309.47,
+          "height": 44
+        },
+        "time": 4.444,
+        "rect": {
+          "left": 48,
+          "top": 1591.41,
+          "right": 357.47,
+          "bottom": 1635.41,
+          "width": 309.47,
+          "height": 44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Pecatu, South Bali",
+        "message": "<div> \"Pecatu, South Bali\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.444,
+        "lastSeen": 13.333,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.444,
+          6.222,
+          9.778,
+          11.556,
+          13.333
+        ]
+      },
+      {
+        "selector": "#el-tagline",
+        "dataAttributes": {},
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": 48,
+          "y": 1640,
+          "width": 117.8,
+          "height": 20
+        },
+        "time": 4.444,
+        "rect": {
+          "left": 48,
+          "top": 1640,
+          "right": 165.8,
+          "bottom": 1660,
+          "width": 117.8,
+          "height": 20
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Off Plan · Villa",
+        "message": "<div> \"Off Plan · Villa\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.444,
+        "lastSeen": 13.333,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.444,
+          6.222,
+          9.778,
+          11.556,
+          13.333
+        ]
+      },
+      {
+        "selector": "#el-price",
+        "dataAttributes": {},
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": 48,
+          "y": 1702,
+          "width": 212.7,
+          "height": 70
+        },
+        "time": 4.444,
+        "rect": {
+          "left": 48,
+          "top": 1702,
+          "right": 260.7,
+          "bottom": 1772,
+          "width": 212.7,
+          "height": 70
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "IDR 5.1B",
+        "message": "<div> \"IDR 5.1B\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.444,
+        "lastSeen": 13.333,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.444,
+          6.222,
+          9.778,
+          11.556,
+          13.333
+        ]
+      },
+      {
+        "selector": "#el-mgl",
+        "dataAttributes": {},
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": 293.7,
+          "y": 1745,
+          "width": 58.02,
+          "height": 16
+        },
+        "time": 4.444,
+        "rect": {
+          "left": 293.7,
+          "top": 1745,
+          "right": 351.72,
+          "bottom": 1761,
+          "width": 58.02,
+          "height": 16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "MDL865",
+        "message": "<div> \"MDL865\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.444,
+        "lastSeen": 13.333,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.444,
+          6.222,
+          9.778,
+          11.556,
+          13.333
+        ]
+      }
+    ],
+    "duration": 16,
+    "samples": [
+      0.889,
+      2.667,
+      4.444,
+      6.222,
+      8,
+      9.778,
+      11.556,
+      13.333,
+      15.111
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 4,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.889,
+      4.444,
+      8,
+      11.556,
+      15.111
+    ],
+    "checked": 10,
+    "passed": 10
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 16 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"MDL865\" at 13 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "MDL865",
+        "selector": "#el-mgl",
+        "dataAttributes": {},
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": 293.7,
+          "y": 1755.24,
+          "width": 58.02,
+          "height": 16
+        },
+        "time": 9.125,
+        "times": [
+          8.75,
+          9.125
+        ],
+        "fontPx": 13,
+        "floorPx": 28,
+        "seconds": 5.625,
+        "elements": [
+          {
+            "selector": "#el-mgl",
+            "text": "MDL865",
+            "fontPx": 13,
+            "time": 9.125,
+            "seconds": 5.625
+          },
+          {
+            "selector": "#el-tagline",
+            "text": "Off Plan · Villa",
+            "fontPx": 17,
+            "time": 8.75,
+            "seconds": 6
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 128
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

@@ -1,0 +1,30 @@
+# Environment variables
+.env
+.env*.local
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+.next/
+out/
+build/
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / Editor
+.DS_Store
+*.pem
+.vercel
+*.tsbuildinfo
+
+# Backups & local auth overrides
+backups/
+content/.admin-auth.json

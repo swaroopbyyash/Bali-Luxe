@@ -1,0 +1,558 @@
+<!doctype html>
+<html>
+  <template>
+    <style>
+      #root {
+        position: absolute;
+        inset: 0;
+        background: transparent;
+        overflow: hidden;
+        --accentColor: #DFFF4F;
+      }
+
+      /* 984 x 920 Media Stage (48px side margin, 44px top margin) */
+      .media-stage {
+        position: absolute;
+        left: 48px;
+        top: 44px;
+        width: 984px;
+        height: 920px;
+      }
+
+      /* Hero Single Card */
+      .hero-card {
+        position: absolute;
+        inset: 0;
+        border-radius: 26px;
+        overflow: hidden;
+        background: #111;
+        z-index: 4;
+        transform-origin: center center;
+        will-change: transform, opacity;
+      }
+      .hero-card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        will-change: transform, opacity;
+      }
+      .hero-card img.hero-out {
+        opacity: 0;
+      }
+
+      /* 4-Card Asymmetric Bento Grid */
+      .bento-grid {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        opacity: 0;
+      }
+      .bento-card {
+        position: absolute;
+        border-radius: 24px;
+        overflow: hidden;
+        background: #111;
+        will-change: transform, opacity;
+      }
+      .bento-card.tl { left: 0;     top: 0;     width: 556px; height: 520px; }
+      .bento-card.tr { left: 572px; top: 0;     width: 412px; height: 520px; }
+      .bento-card.bl { left: 0;     top: 536px; width: 412px; height: 384px; }
+      .bento-card.br { left: 428px; top: 536px; width: 556px; height: 384px; }
+
+      .bento-card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        will-change: transform, opacity;
+      }
+      .bento-card img.set-2,
+      .bento-card img.set-3,
+      .bento-card img.set-4 {
+        opacity: 0;
+      }
+
+      /* Three.js 3D Flip Canvas */
+      #bento-3d-canvas {
+        position: absolute;
+        inset: 0;
+        width: 984px;
+        height: 920px;
+        z-index: 8;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* Property Info Bar */
+      .info-panel {
+        position: absolute;
+        left: 48px;
+        right: 48px;
+        top: 992px;
+        z-index: 10;
+      }
+      .info-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .info-left {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .location-text {
+        font-family: 'Inter', sans-serif;
+        font-size: 34px;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: -0.025em;
+        line-height: 1.12;
+        opacity: 0;
+      }
+      .tagline-text {
+        font-family: 'Inter', sans-serif;
+        font-size: 19px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.62);
+        letter-spacing: 0.01em;
+        line-height: 1.3;
+        opacity: 0;
+      }
+      .price-text {
+        font-family: 'Inter', sans-serif;
+        font-size: 40px;
+        font-weight: 800;
+        color: #ffffff;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        opacity: 0;
+      }
+
+      /* Pill Badges Row */
+      .pills-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 26px;
+        gap: 14px;
+      }
+      .pills-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: nowrap;
+      }
+      .pill-accent {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--accentColor, #DFFF4F);
+        color: #0b0b0b;
+        font-family: 'Inter', sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        padding: 10px 18px;
+        border-radius: 999px;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        opacity: 0;
+      }
+      .pill-sep {
+        opacity: 0.35;
+        font-weight: 400;
+      }
+      .pill-outline {
+        display: inline-flex;
+        align-items: center;
+        border: 1.5px solid rgba(255, 255, 255, 0.38);
+        color: rgba(255, 255, 255, 0.88);
+        font-family: 'Inter', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        padding: 10px 20px;
+        border-radius: 999px;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        opacity: 0;
+      }
+
+      /* Bottom Pagination Indicator */
+      .pager-wrap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 1236px;
+        display: flex;
+        justify-content: center;
+        z-index: 10;
+        opacity: 0;
+      }
+      .pager-dot {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      }
+    </style>
+
+    <div
+      id="root"
+      data-composition-id="bento"
+      data-width="1080"
+      data-height="1350"
+    >
+      <!-- Media Stage -->
+      <div id="bento-stage" class="media-stage clip" data-start="0" data-duration="26.9">
+        <!-- Hero Single Cards (Entrance Exterior + Closing Aerial Night) -->
+        <div id="bento-hero" class="hero-card">
+          <img id="bento-hero-in" class="hero-in" src="assets/ext-hero.webp" alt="Villa Exterior Hero" />
+          <img id="bento-hero-out" class="hero-out" src="assets/ext-4.webp" alt="Aerial Night View" />
+        </div>
+
+        <!-- 4-Card Bento Grid (4 Pure Sets: 1 Exterior Set + 3 Interior Sets) -->
+        <div id="bento-grid" class="bento-grid">
+          <div id="card-tl" class="bento-card tl">
+            <img id="img-tl-1" class="set-1" src="assets/ext-1.webp" alt="Exterior Facade" />
+            <img id="img-tl-2" class="set-2" src="assets/int-1.webp" alt="Living Room" />
+            <img id="img-tl-3" class="set-3" src="assets/int-5.webp" alt="Dining & Glass Wall" />
+            <img id="img-tl-4" class="set-4" src="assets/int-9.webp" alt="Master Bedroom" />
+          </div>
+          <div id="card-tr" class="bento-card tr">
+            <img id="img-tr-1" class="set-1" src="assets/ext-2.webp" alt="Exterior Perspective" />
+            <img id="img-tr-2" class="set-2" src="assets/int-2.webp" alt="Living & Kitchen" />
+            <img id="img-tr-3" class="set-3" src="assets/int-6.webp" alt="Feature Lounge" />
+            <img id="img-tr-4" class="set-4" src="assets/int-10.webp" alt="Bedroom Evening" />
+          </div>
+          <div id="card-bl" class="bento-card bl">
+            <img id="img-bl-1" class="set-1" src="assets/ext-3.webp" alt="Exterior Golden Hour" />
+            <img id="img-bl-2" class="set-2" src="assets/int-3.webp" alt="Dining & Living" />
+            <img id="img-bl-3" class="set-3" src="assets/int-7.webp" alt="Staircase Foyer" />
+            <img id="img-bl-4" class="set-4" src="assets/int-11.webp" alt="Bathroom" />
+          </div>
+          <div id="card-br" class="bento-card br">
+            <img id="img-br-1" class="set-1" src="assets/ext-4.webp" alt="Aerial Night" />
+            <img id="img-br-2" class="set-2" src="assets/int-4.webp" alt="Dining Area" />
+            <img id="img-br-3" class="set-3" src="assets/int-8.webp" alt="Staircase Detail" />
+            <img id="img-br-4" class="set-4" src="assets/int-3.webp" alt="Interior View" />
+          </div>
+        </div>
+
+        <!-- Three.js 3D Card-Flip Overlay -->
+        <canvas id="bento-3d-canvas" width="984" height="920"></canvas>
+      </div>
+
+      <!-- Info Bar & Pills -->
+      <div id="bento-info" class="info-panel clip" data-start="0" data-duration="26.9">
+        <div class="info-top">
+          <div class="info-left">
+            <div id="info-location" class="location-text" data-var-text="location">Pecatu, South Bali</div>
+            <div id="info-tagline" class="tagline-text" data-var-text="tagline">Off Plan | Villa</div>
+          </div>
+          <div id="info-price" class="price-text" data-var-text="price">IDR 5.1B</div>
+        </div>
+
+        <div id="info-pills" class="pills-row">
+          <div class="pills-left">
+            <div id="pill-specs" class="pill-accent">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 17v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5"/>
+                <path d="M2 14h20"/>
+                <path d="M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/>
+              </svg>
+              <span id="pill-beds" data-var-text="bedrooms">1 Bedroom</span>
+              <span class="pill-sep">|</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12h16a1 1 0 0 1 1 1v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3a1 1 0 0 1 1-1z"/>
+                <path d="M6 12V5a2 2 0 0 1 2-2h3v2.25"/>
+              </svg>
+              <span id="pill-baths" data-var-text="bathrooms">1 Bathroom</span>
+            </div>
+            <div id="pill-code" class="pill-accent" data-var-text="mglCode">MDL865</div>
+          </div>
+          <div id="pill-tenure" class="pill-outline" data-var-text="tenure">Leasehold | 25 years</div>
+        </div>
+      </div>
+
+      <!-- Pagination Arrow -->
+      <div id="bento-pager" class="pager-wrap clip" data-start="0" data-duration="26.9">
+        <div id="pager-dot" class="pager-dot">
+          <svg id="pager-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const STAGE_W = 984;
+        const STAGE_H = 920;
+
+        // Card slots (tl, tr, bl, br) & 4 pure image sets (1 Exterior + 3 Interior)
+        const CARDS = [
+          {
+            id: "tl", x: 0, y: 0, w: 556, h: 520, stagger: 0.00, tilt: 0.12,
+            srcs: ["assets/ext-1.webp", "assets/int-1.webp", "assets/int-5.webp", "assets/int-9.webp"]
+          },
+          {
+            id: "tr", x: 572, y: 0, w: 412, h: 520, stagger: 0.06, tilt: 0.12,
+            srcs: ["assets/ext-2.webp", "assets/int-2.webp", "assets/int-6.webp", "assets/int-10.webp"]
+          },
+          {
+            id: "bl", x: 0, y: 536, w: 412, h: 384, stagger: 0.11, tilt: -0.12,
+            srcs: ["assets/ext-3.webp", "assets/int-3.webp", "assets/int-7.webp", "assets/int-11.webp"]
+          },
+          {
+            id: "br", x: 428, y: 536, w: 556, h: 384, stagger: 0.17, tilt: -0.12,
+            srcs: ["assets/ext-4.webp", "assets/int-4.webp", "assets/int-8.webp", "assets/int-3.webp"]
+          }
+        ];
+
+        const canvas = document.getElementById("bento-3d-canvas");
+        let renderer, scene, camera;
+        const cardGroups = [];
+
+        function createRoundedCardGeo(w, h, r) {
+          const shape = new THREE.Shape();
+          const hw = w / 2;
+          const hh = h / 2;
+          shape.moveTo(-hw + r, -hh);
+          shape.lineTo(hw - r, -hh);
+          shape.quadraticCurveTo(hw, -hh, hw, -hh + r);
+          shape.lineTo(hw, hh - r);
+          shape.quadraticCurveTo(hw, hh, hw - r, hh);
+          shape.lineTo(-hw + r, hh);
+          shape.quadraticCurveTo(-hw, hh, -hw, hh - r);
+          shape.lineTo(-hw, -hh + r);
+          shape.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
+
+          const geo = new THREE.ShapeGeometry(shape, 18);
+          const pos = geo.attributes.position;
+          const uv = geo.attributes.uv;
+          for (let i = 0; i < pos.count; i++) {
+            uv.setXY(i, (pos.getX(i) + hw) / w, (pos.getY(i) + hh) / h);
+          }
+          uv.needsUpdate = true;
+          return geo;
+        }
+
+        function applyCoverUV(texture, cardW, cardH) {
+          if (!texture || !texture.image || !texture.image.width) return;
+          const imgAspect = texture.image.width / texture.image.height;
+          const cardAspect = cardW / cardH;
+          texture.wrapS = THREE.ClampToEdgeWrapping;
+          texture.wrapT = THREE.ClampToEdgeWrapping;
+          if (imgAspect > cardAspect) {
+            const repeatX = cardAspect / imgAspect;
+            texture.repeat.set(repeatX, 1);
+            texture.offset.set((1 - repeatX) / 2, 0);
+          } else {
+            const repeatY = imgAspect / cardAspect;
+            texture.repeat.set(1, repeatY);
+            texture.offset.set(0, (1 - repeatY) / 2);
+          }
+          texture.needsUpdate = true;
+        }
+
+        function loadTexture(src) {
+          return new Promise((resolve) => {
+            const loader = new THREE.TextureLoader();
+            loader.load(
+              src,
+              (tex) => {
+                tex.colorSpace = THREE.SRGBColorSpace;
+                tex.minFilter = THREE.LinearFilter;
+                tex.magFilter = THREE.LinearFilter;
+                resolve(tex);
+              },
+              undefined,
+              () => resolve(null)
+            );
+          });
+        }
+
+        function easeInOutSmooth(t) {
+          // Smooth sine-cubic blend: gentle start/end without harsh mid-flip whip
+          const sine = 0.5 * (1 - Math.cos(Math.PI * t));
+          const cubic = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          return 0.6 * sine + 0.4 * cubic;
+        }
+
+        function render3D(pairIndex, progress) {
+          if (!renderer || !scene || !camera) return;
+          const p = Math.max(0, Math.min(1, progress));
+
+          for (let i = 0; i < cardGroups.length; i++) {
+            const item = cardGroups[i];
+            const frontTex = item.textures[pairIndex];
+            const backTex = item.textures[pairIndex + 1];
+            if (item.matA.map !== frontTex) {
+              item.matA.map = frontTex;
+              item.matA.needsUpdate = true;
+            }
+            if (item.matB.map !== backTex) {
+              item.matB.map = backTex;
+              item.matB.needsUpdate = true;
+            }
+
+            const span = 0.80;
+            const localP = Math.max(0, Math.min(1, (p - item.stagger) / span));
+            const eased = easeInOutSmooth(localP);
+
+            item.group.rotation.y = eased * Math.PI;
+            item.group.rotation.x = Math.sin(localP * Math.PI) * item.tilt;
+            item.group.position.z = Math.sin(localP * Math.PI) * 90;
+          }
+
+          renderer.render(scene, camera);
+        }
+
+        async function initThree() {
+          if (typeof THREE === "undefined") return;
+          renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+          renderer.setSize(STAGE_W, STAGE_H, false);
+          renderer.setPixelRatio(2);
+          renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+          scene = new THREE.Scene();
+          const fov = 38;
+          const camZ = (STAGE_H / 2) / Math.tan((fov * Math.PI / 180) / 2);
+          camera = new THREE.PerspectiveCamera(fov, STAGE_W / STAGE_H, 10, 4000);
+          camera.position.set(0, 0, camZ);
+
+          scene.add(new THREE.AmbientLight(0xffffff, 0.96));
+          const dirLight = new THREE.DirectionalLight(0xffffff, 0.22);
+          dirLight.position.set(300, 500, 900);
+          scene.add(dirLight);
+
+          const cardPromises = CARDS.map(async (c) => {
+            const textures = await Promise.all(c.srcs.map((s) => loadTexture(s)));
+            textures.forEach((t) => applyCoverUV(t, c.w, c.h));
+
+            const group = new THREE.Group();
+            group.position.set(-STAGE_W / 2 + c.x + c.w / 2, STAGE_H / 2 - c.y - c.h / 2, 0);
+
+            const geo = createRoundedCardGeo(c.w, c.h, 24);
+            const matA = new THREE.MeshStandardMaterial({ map: textures[0], roughness: 0.5, metalness: 0.02, side: THREE.FrontSide });
+            const matB = new THREE.MeshStandardMaterial({ map: textures[1], roughness: 0.5, metalness: 0.02, side: THREE.FrontSide });
+
+            const meshA = new THREE.Mesh(geo, matA);
+            meshA.position.z = 0.6;
+            const meshB = new THREE.Mesh(geo, matB);
+            meshB.rotation.y = Math.PI;
+            meshB.position.z = -0.6;
+
+            group.add(meshA);
+            group.add(meshB);
+            scene.add(group);
+            cardGroups.push({ group, matA, matB, textures, stagger: c.stagger, tilt: c.tilt });
+          });
+
+          await Promise.all(cardPromises);
+          render3D(0, 0);
+        }
+
+        window.__hf = window.__hf || {};
+        window.__hf.buildReady = window.__hf.buildReady || {};
+        window.__hf.buildReady["bento-3d"] = initThree();
+
+        // --- GSAP 60fps Timeline (26.9s total, 4 pure sets) ---
+        const tl = gsap.timeline({ paused: true });
+
+        // 1. Hero Exterior Scale-In (0.0s -> 1.4s)
+        tl.fromTo("#bento-hero", { scale: 0.28, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.35, ease: "power4.out" }, 0);
+        tl.fromTo("#bento-hero-in", { scale: 1.09 }, { scale: 1.0, duration: 1.9, ease: "none" }, 0);
+
+        // 2. Info Bar & Pills Reveal (1.25s -> 2.75s)
+        tl.fromTo("#info-location", { y: 24, opacity: 0, filter: "blur(4px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.75, ease: "power4.out" }, 1.25);
+        tl.fromTo("#info-tagline", { y: 20, opacity: 0, filter: "blur(4px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.70, ease: "power4.out" }, 1.38);
+        tl.fromTo("#info-price", { y: 24, opacity: 0, filter: "blur(4px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.75, ease: "power4.out" }, 1.32);
+        tl.fromTo("#pill-specs", { y: 20, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "power4.out" }, 1.80);
+        tl.fromTo("#pill-code", { y: 20, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "power4.out" }, 1.92);
+        tl.fromTo("#pill-tenure", { y: 20, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: "power4.out" }, 2.04);
+
+        // 3. Hero -> Set 1 (Purely EXTERIORS: 1.8s -> 6.2s)
+        tl.fromTo("#bento-grid", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 1.80);
+        tl.fromTo("#card-tl", { x: -36, scale: 0.94, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.85, ease: "power4.out" }, 1.84);
+        tl.fromTo("#card-tr", { x: 28, scale: 0.94, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.85, ease: "power4.out" }, 1.92);
+        tl.fromTo("#bento-hero", { opacity: 1 }, { opacity: 0, duration: 0.55, ease: "power2.inOut", immediateRender: false }, 1.98);
+        tl.fromTo("#card-bl", { y: 44, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.90, ease: "power4.out" }, 2.68);
+        tl.fromTo("#card-br", { x: 56, y: 20, scale: 0.92, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.95, ease: "power4.out" }, 2.84);
+        tl.fromTo("#bento-pager", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.65, ease: "back.out(1.5)" }, 3.15);
+
+        // Ken Burns Drift on Set 1 (Exteriors) — settles cleanly to scale: 1.0 before Flip #1
+        tl.fromTo("#img-tl-1", { scale: 1.05 }, { scale: 1.0, duration: 4.25, ease: "sine.inOut" }, 1.85);
+        tl.fromTo("#img-tr-1", { scale: 1.05 }, { scale: 1.0, duration: 4.25, ease: "sine.inOut" }, 1.85);
+        tl.fromTo("#img-bl-1", { scale: 1.05 }, { scale: 1.0, duration: 3.45, ease: "sine.inOut" }, 2.65);
+        tl.fromTo("#img-br-1", { scale: 1.05 }, { scale: 1.0, duration: 3.45, ease: "sine.inOut" }, 2.65);
+
+        // Helper to schedule a 2.7s Three.js 3D Flip with 0-frame seamless handoff
+        function addFlip(pairIndex, startTime, nextSetClass, prevSetClass, chevronDeg) {
+          const state = { p: 0 };
+          tl.set("#bento-3d-canvas", { opacity: 1 }, startTime);
+          tl.set("#bento-grid", { opacity: 0 }, startTime);
+          tl.fromTo(
+            state,
+            { p: 0 },
+            { p: 1, duration: 2.7, ease: "none", onUpdate: () => render3D(pairIndex, state.p) },
+            startTime
+          );
+          tl.set(prevSetClass, { opacity: 0 }, startTime + 2.68);
+          tl.set(nextSetClass, { opacity: 1 }, startTime + 2.68);
+          tl.set("#bento-grid", { opacity: 1 }, startTime + 2.70);
+          tl.set("#bento-3d-canvas", { opacity: 0 }, startTime + 2.70);
+          tl.fromTo("#pager-chevron", { rotation: chevronDeg - 180 }, { rotation: chevronDeg, duration: 0.9, ease: "power3.inOut", immediateRender: false }, startTime + 0.90);
+        }
+
+        // 4. Flip #1: Set 1 (Exteriors) -> Set 2 (Interiors: Living & Dining) at 6.2s -> 8.9s
+        addFlip(0, 6.2, ".set-2", ".set-1", 180);
+        tl.fromTo("#img-tl-2", { scale: 1.0 }, { scale: 1.045, duration: 1.8, yoyo: true, repeat: 1, ease: "sine.inOut" }, 8.92);
+        tl.fromTo("#img-tr-2", { scale: 1.0 }, { scale: 1.045, duration: 1.8, yoyo: true, repeat: 1, ease: "sine.inOut" }, 8.92);
+        tl.fromTo("#img-bl-2", { scale: 1.0 }, { scale: 1.045, duration: 1.8, yoyo: true, repeat: 1, ease: "sine.inOut" }, 8.92);
+        tl.fromTo("#img-br-2", { scale: 1.0 }, { scale: 1.045, duration: 1.8, yoyo: true, repeat: 1, ease: "sine.inOut" }, 8.92);
+
+        // 5. Flip #2: Set 2 (Interiors) -> Set 3 (Interiors: Lounge & Staircase) at 12.6s -> 15.3s
+        addFlip(1, 12.6, ".set-3", ".set-2", 360);
+        tl.fromTo("#img-tl-3", { scale: 1.0 }, { scale: 1.045, duration: 1.8, yoyo: true, repeat: 1, ease: "sine.inOut" }, 15.32);
+        tl.fromTo("#img-tr-3", { scale: 1.0 }, { scale: 1.045, duration: 1.8, yoyo: true, repeat: 1, ease: "sine.inOut" }, 15.32);
+        tl.fromTo("#img-bl-3", { scale: 1.0 }, { scale: 1.045, duration: 1.8, yoyo: true, repeat: 1, ease: "sine.inOut" }, 15.32);
+        tl.fromTo("#img-br-3", { scale: 1.0 }, { scale: 1.045, duration: 1.8, yoyo: true, repeat: 1, ease: "sine.inOut" }, 15.32);
+
+        // 6. Flip #3: Set 3 (Interiors) -> Set 4 (Interiors: Bedroom & Bath) at 19.0s -> 21.7s
+        addFlip(2, 19.0, ".set-4", ".set-3", 540);
+        tl.fromTo("#img-tl-4", { scale: 1.0 }, { scale: 1.045, duration: 1.65, yoyo: true, repeat: 1, ease: "sine.inOut" }, 21.72);
+        tl.fromTo("#img-tr-4", { scale: 1.0 }, { scale: 1.045, duration: 1.65, yoyo: true, repeat: 1, ease: "sine.inOut" }, 21.72);
+        tl.fromTo("#img-bl-4", { scale: 1.0 }, { scale: 1.045, duration: 1.65, yoyo: true, repeat: 1, ease: "sine.inOut" }, 21.72);
+        tl.fromTo("#img-br-4", { scale: 1.0 }, { scale: 1.045, duration: 1.65, yoyo: true, repeat: 1, ease: "sine.inOut" }, 21.72);
+
+        // 7. Collapse Back to Solo Aerial Night Hero (25.1s -> 26.2s)
+        tl.set("#bento-hero-in", { opacity: 0 }, 25.05);
+        tl.set("#bento-hero-out", { opacity: 1 }, 25.05);
+        tl.fromTo("#card-bl", { y: 0, opacity: 1, scale: 1 }, { y: 40, opacity: 0, scale: 0.92, duration: 0.65, ease: "power3.inOut", immediateRender: false }, 25.10);
+        tl.fromTo("#card-br", { y: 0, opacity: 1, scale: 1 }, { y: 40, opacity: 0, scale: 0.92, duration: 0.65, ease: "power3.inOut", immediateRender: false }, 25.16);
+        tl.fromTo("#bento-hero", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.80, ease: "power3.out", immediateRender: false }, 25.35);
+        tl.fromTo("#bento-grid", { opacity: 1 }, { opacity: 0, duration: 0.60, ease: "power2.inOut", immediateRender: false }, 25.40);
+
+        // 8. Clean Exit to Black (26.15s -> 26.85s)
+        tl.fromTo("#bento-hero", { y: 0, scale: 1, opacity: 1 }, { y: -44, scale: 0.94, opacity: 0, duration: 0.68, ease: "power3.inOut", immediateRender: false }, 26.15);
+        tl.fromTo("#bento-info", { y: 0, opacity: 1 }, { y: 26, opacity: 0, duration: 0.60, ease: "power3.inOut", immediateRender: false }, 26.18);
+        tl.fromTo("#bento-pager", { scale: 1, opacity: 1 }, { scale: 0.5, opacity: 0, duration: 0.50, ease: "power2.inOut", immediateRender: false }, 26.15);
+
+        window.__timelines["bento"] = tl;
+      })();
+    </script>
+  </template>
+</html>

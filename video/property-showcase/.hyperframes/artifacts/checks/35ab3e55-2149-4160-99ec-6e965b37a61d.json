@@ -1,0 +1,1016 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 2 matching img entries with the same source/start/duration.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/yash/Code/Bali luxe/video/property-showcase/compositions/grid.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "missing_local_asset",
+        "severity": "error",
+        "message": "<img> element references local file(s) not found in the project: assets/villa-1.webp, assets/villa-2.webp, assets/villa-3.webp, assets/villa-4.webp. The renderer will silently skip these and produce a video with missing visuals.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/yash/Code/Bali luxe/video/property-showcase/compositions/grid.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add the missing files to the project directory, or update the src attributes to point to existing files. Captured asset filenames are unreliable. Verify against capture/contact-sheets/ and capture/extracted/asset-descriptions.md."
+      }
+    ],
+    "filesScanned": 3
+  },
+  "runtime": {
+    "ok": false,
+    "errorCount": 8,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/villa-1.webp",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "17",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50177/assets/villa-1.webp"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/villa-2.webp",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "17",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50177/assets/villa-2.webp"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/villa-3.webp",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "17",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50177/assets/villa-3.webp"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/villa-4.webp",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "17",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50177/assets/villa-4.webp"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/villa-1.webp",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "17",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50177/assets/villa-1.webp"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/villa-2.webp",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "17",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50177/assets/villa-2.webp"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/villa-4.webp",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "17",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50177/assets/villa-4.webp"
+      },
+      {
+        "code": "http_error",
+        "severity": "error",
+        "message": "404 loading assets/villa-3.webp",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "17",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50177/assets/villa-3.webp"
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 8,
+    "infoCount": 4,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 4.722,
+        "selector": "div.specs > div:nth-of-type(2) > svg:nth-of-type(1) > path:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 197.9,
+          "top": 1813.67,
+          "right": 208.4,
+          "bottom": 1825.33,
+          "width": 10.5,
+          "height": 11.67
+        },
+        "containerSelector": "div.specs > div:nth-of-type(2) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 195.56,
+          "top": 1809,
+          "right": 209.56,
+          "bottom": 1823,
+          "width": 14,
+          "height": 14
+        },
+        "overflow": {
+          "bottom": 2.33
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": 197.9,
+          "y": 1813.67,
+          "width": 10.5,
+          "height": 11.67
+        },
+        "firstSeen": 4.722,
+        "lastSeen": 14.167,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.722,
+          6.611,
+          10.389,
+          12.278,
+          14.167
+        ]
+      },
+      {
+        "selector": "#el-location",
+        "dataAttributes": {},
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": 48,
+          "y": 1607.41,
+          "width": 309.47,
+          "height": 44
+        },
+        "time": 4.722,
+        "rect": {
+          "left": 48,
+          "top": 1607.41,
+          "right": 357.47,
+          "bottom": 1651.41,
+          "width": 309.47,
+          "height": 44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Pecatu, South Bali",
+        "message": "<div> \"Pecatu, South Bali\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.722,
+        "lastSeen": 14.167,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.722,
+          6.611,
+          10.389,
+          12.278,
+          14.167
+        ]
+      },
+      {
+        "selector": "#el-tagline",
+        "dataAttributes": {},
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": 48,
+          "y": 1656,
+          "width": 117.8,
+          "height": 20
+        },
+        "time": 4.722,
+        "rect": {
+          "left": 48,
+          "top": 1656,
+          "right": 165.8,
+          "bottom": 1676,
+          "width": 117.8,
+          "height": 20
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Off Plan · Villa",
+        "message": "<div> \"Off Plan · Villa\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.722,
+        "lastSeen": 14.167,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.722,
+          6.611,
+          10.389,
+          12.278,
+          14.167
+        ]
+      },
+      {
+        "selector": "#el-price",
+        "dataAttributes": {},
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": 48,
+          "y": 1718,
+          "width": 212.7,
+          "height": 70
+        },
+        "time": 4.722,
+        "rect": {
+          "left": 48,
+          "top": 1718,
+          "right": 260.7,
+          "bottom": 1788,
+          "width": 212.7,
+          "height": 70
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "IDR 5.1B",
+        "message": "<div> \"IDR 5.1B\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.722,
+        "lastSeen": 14.167,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.722,
+          6.611,
+          10.389,
+          12.278,
+          14.167
+        ]
+      },
+      {
+        "selector": "#el-mgl",
+        "dataAttributes": {},
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": 293.7,
+          "y": 1761,
+          "width": 58.02,
+          "height": 16
+        },
+        "time": 4.722,
+        "rect": {
+          "left": 293.7,
+          "top": 1761,
+          "right": 351.72,
+          "bottom": 1777,
+          "width": 58.02,
+          "height": 16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "MDL865",
+        "message": "<div> \"MDL865\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.722,
+        "lastSeen": 14.167,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.722,
+          6.611,
+          10.389,
+          12.278,
+          14.167
+        ]
+      },
+      {
+        "selector": "div.specs > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": 86,
+          "y": 1808,
+          "width": 65.56,
+          "height": 16
+        },
+        "time": 4.722,
+        "rect": {
+          "left": 86,
+          "top": 1808,
+          "right": 151.56,
+          "bottom": 1824,
+          "width": 65.56,
+          "height": 16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "1 Bedroom",
+        "message": "<span> \"1 Bedroom\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.722,
+        "lastSeen": 14.167,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.722,
+          6.611,
+          10.389,
+          12.278,
+          14.167
+        ]
+      },
+      {
+        "selector": "div.specs > div:nth-of-type(2) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": 216.56,
+          "y": 1808,
+          "width": 69.8,
+          "height": 16
+        },
+        "time": 4.722,
+        "rect": {
+          "left": 216.56,
+          "top": 1808,
+          "right": 286.36,
+          "bottom": 1824,
+          "width": 69.8,
+          "height": 16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "1 Bathroom",
+        "message": "<span> \"1 Bathroom\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.722,
+        "lastSeen": 14.167,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.722,
+          6.611,
+          10.389,
+          12.278,
+          14.167
+        ]
+      },
+      {
+        "selector": "div.tenure-pill",
+        "dataAttributes": {},
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": 64,
+          "y": 1839,
+          "width": 132.94,
+          "height": 15
+        },
+        "time": 4.722,
+        "rect": {
+          "left": 64,
+          "top": 1839,
+          "right": 196.94,
+          "bottom": 1854,
+          "width": 132.94,
+          "height": 15
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Leasehold · 25 years",
+        "message": "<div> \"Leasehold · 25 years\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.722,
+        "lastSeen": 14.167,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          4.722,
+          6.611,
+          10.389,
+          12.278,
+          14.167
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 8.5,
+        "selector": "div.grid-stage > div:nth-of-type(7) > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -17.52,
+          "top": -31.16,
+          "right": 600.71,
+          "bottom": 1067.95,
+          "width": 618.24,
+          "height": 1099.11
+        },
+        "containerSelector": "div.grid-stage > div:nth-of-type(7)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 540,
+          "bottom": 960,
+          "width": 540,
+          "height": 960
+        },
+        "overflow": {
+          "left": 17.52,
+          "right": 60.71,
+          "top": 31.16,
+          "bottom": 107.95
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-4",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": -17.52,
+          "y": -31.16,
+          "width": 618.24,
+          "height": 1099.11
+        },
+        "firstSeen": 8.5,
+        "lastSeen": 14.167,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          8.5,
+          10.389,
+          12.278,
+          14.167
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 8.5,
+        "selector": "div.grid-stage > div:nth-of-type(8) > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 522.45,
+          "top": -31.21,
+          "right": 1140.74,
+          "bottom": 1068,
+          "width": 618.3,
+          "height": 1099.21
+        },
+        "containerSelector": "div.grid-stage > div:nth-of-type(8)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 540,
+          "top": 0,
+          "right": 1080,
+          "bottom": 960,
+          "width": 540,
+          "height": 960
+        },
+        "overflow": {
+          "left": 17.55,
+          "right": 60.74,
+          "top": 31.21,
+          "bottom": 108
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-5",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": 522.45,
+          "y": -31.21,
+          "width": 618.3,
+          "height": 1099.21
+        },
+        "firstSeen": 8.5,
+        "lastSeen": 14.167,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          8.5,
+          10.389,
+          12.278,
+          14.167
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 8.5,
+        "selector": "div.grid-stage > div:nth-of-type(9) > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -17.61,
+          "top": 928.69,
+          "right": 600.8,
+          "bottom": 2028.11,
+          "width": 618.41,
+          "height": 1099.42
+        },
+        "containerSelector": "div.grid-stage > div:nth-of-type(9)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 960,
+          "right": 540,
+          "bottom": 1920,
+          "width": 540,
+          "height": 960
+        },
+        "overflow": {
+          "left": 17.61,
+          "right": 60.8,
+          "top": 31.31,
+          "bottom": 108.11
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-6",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": -17.61,
+          "y": 928.69,
+          "width": 618.41,
+          "height": 1099.42
+        },
+        "firstSeen": 8.5,
+        "lastSeen": 14.167,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          8.5,
+          10.389,
+          12.278,
+          14.167
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 8.5,
+        "selector": "div.grid-stage > div:nth-of-type(10) > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 522.33,
+          "top": 928.59,
+          "right": 1140.86,
+          "bottom": 2028.21,
+          "width": 618.53,
+          "height": 1099.63
+        },
+        "containerSelector": "div.grid-stage > div:nth-of-type(10)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 540,
+          "top": 960,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 540,
+          "height": 960
+        },
+        "overflow": {
+          "left": 17.67,
+          "right": 60.86,
+          "top": 31.41,
+          "bottom": 108.21
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-7",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": 522.33,
+          "y": 928.59,
+          "width": 618.53,
+          "height": 1099.63
+        },
+        "firstSeen": 8.5,
+        "lastSeen": 14.167,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          8.5,
+          10.389,
+          12.278,
+          14.167
+        ]
+      }
+    ],
+    "duration": 17,
+    "samples": [
+      0.944,
+      2.833,
+      4.722,
+      6.611,
+      8.5,
+      10.389,
+      12.278,
+      14.167,
+      16.056
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 12,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3:1; WCAG AA requires 4.5:1.",
+        "text": "Premium Property Collection",
+        "fg": "rgb(89,89,89)",
+        "bg": "rgb(0,0,0)",
+        "ratio": 3,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(117,117,117)",
+        "large": false,
+        "selector": "#intro-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/intro.html",
+        "bbox": {
+          "x": 382.65625,
+          "y": 1027.6875,
+          "width": 314.6875,
+          "height": 19
+        },
+        "time": 0.944,
+        "times": [
+          0.944
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 3:1; WCAG AA requires 4.5:1.",
+        "text": "MDL865",
+        "fg": "rgb(89,89,89)",
+        "bg": "rgb(0,0,0)",
+        "ratio": 3,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(117,117,117)",
+        "large": false,
+        "selector": "#el-mgl",
+        "dataAttributes": {},
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": 278.703125,
+          "y": 1755,
+          "width": 88.015625,
+          "height": 28
+        },
+        "time": 4.722,
+        "times": [
+          4.722,
+          12.278
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      0.944,
+      4.722,
+      8.5,
+      12.278,
+      16.056
+    ],
+    "checked": 18,
+    "passed": 15
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 17 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"Bali Real Estate\" at 13 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Bali Real Estate",
+        "selector": "#intro-brand-line",
+        "dataAttributes": {},
+        "sourceFile": "compositions/intro.html",
+        "bbox": {
+          "x": 440.22,
+          "y": 879.46,
+          "width": 199.56,
+          "height": 16
+        },
+        "time": 0.125,
+        "times": [
+          0.125,
+          0.75
+        ],
+        "fontPx": 13,
+        "floorPx": 28,
+        "seconds": 1.75,
+        "elements": [
+          {
+            "selector": "#intro-brand-line",
+            "text": "Bali Real Estate",
+            "fontPx": 13,
+            "time": 0.125,
+            "seconds": 1.75
+          },
+          {
+            "selector": "#intro-sub",
+            "text": "Premium Property Collection",
+            "fontPx": 15,
+            "time": 0.75,
+            "seconds": 1.125
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, the smallest \"Leasehold · 25 years\" at 12 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Leasehold · 25 years",
+        "selector": "div.tenure-pill",
+        "dataAttributes": {},
+        "sourceFile": "compositions/grid.html",
+        "bbox": {
+          "x": 64,
+          "y": 1846.23,
+          "width": 132.94,
+          "height": 15
+        },
+        "time": 8.75,
+        "times": [
+          8.75,
+          8.75,
+          9.125,
+          9.25,
+          9.25
+        ],
+        "fontPx": 12,
+        "floorPx": 28,
+        "seconds": 6.625,
+        "elements": [
+          {
+            "selector": "div.tenure-pill",
+            "text": "Leasehold · 25 years",
+            "fontPx": 12,
+            "time": 8.75,
+            "seconds": 6.625
+          },
+          {
+            "selector": "#el-mgl",
+            "text": "MDL865",
+            "fontPx": 13,
+            "time": 9.125,
+            "seconds": 6.25
+          },
+          {
+            "selector": "div.specs > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "1 Bedroom",
+            "fontPx": 13,
+            "time": 9.25,
+            "seconds": 6.125
+          },
+          {
+            "selector": "div.specs > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "1 Bathroom",
+            "fontPx": 13,
+            "time": 9.25,
+            "seconds": 6.125
+          },
+          {
+            "selector": "#el-tagline",
+            "text": "Off Plan · Villa",
+            "fontPx": 17,
+            "time": 8.75,
+            "seconds": 6.625
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 136
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

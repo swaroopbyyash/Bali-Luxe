@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useMemo, useRef } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
+import OptimizedImage from '@/components/OptimizedImage';
+import { getListingHeroSrc } from '@/lib/media';
 import { Search, Bed, Bath, Maximize2, Waves, ArrowRight, ArrowLeft, ArrowUpRight, MapPin, Home } from 'lucide-react';
 import LikeButton from '@/components/LikeButton';
 import CustomerReviewsSection from '@/components/CustomerReviewsSection';
@@ -179,7 +180,7 @@ export default function SalesNewClient({ initialListings = [] }) {
       >
         {/* Full-Bleed Oceanfront Infinity Pool Background Media */}
         <div className="villas-fullscreen-hero-bg" aria-hidden="true">
-          <Image
+          <OptimizedImage
             src="/images/sales/sales-hero.webp"
             alt="Oceanfront infinity pool and tropical palm overlooking the sea in Bali"
             fill
@@ -308,19 +309,17 @@ export default function SalesNewClient({ initialListings = [] }) {
           ) : (
             <div className="villas-new-grid">
               {filtered.map((item) => {
-                const imgSrc =
-                  item.image ||
-                  (item.images && item.images[0]) ||
-                  '/images/home/villa-rooftop.webp';
+                const imgSrc = getListingHeroSrc(item, '/images/home/villa-rooftop.webp');
 
                 return (
                   <div key={item.slug} className="villas-new-card">
                     <Link href={`/villas-for-sale/${item.slug}`} className="villas-new-card-img-link" aria-label={`View ${item.title}`}>
-                      <Image
+                      <OptimizedImage
                         src={imgSrc}
                         alt={item.title}
                         width={580}
                         height={390}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="villas-new-card-img"
                       />
 

@@ -1,7 +1,8 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
+import OptimizedImage from '@/components/OptimizedImage';
+import { getListingHeroSrc } from '@/lib/media';
 import { Bed, Bath, Maximize2, ArrowRight, ArrowUpRight } from 'lucide-react';
 import LikeButton from '@/components/LikeButton';
 
@@ -70,11 +71,12 @@ export default function HomeSalesShowcase() {
                 className="home-ref-card-img-link"
                 aria-label={`View ${property.title}`}
               >
-                <Image
-                  src={property.image}
+                <OptimizedImage
+                  src={getListingHeroSrc(property, '/images/home/villa-rooftop.webp')}
                   alt={property.title}
                   width={560}
                   height={380}
+                  sizes="(max-width: 640px) 90vw, 33vw"
                   className="home-ref-card-img"
                 />
                 <div className="home-ref-dots-capsule" aria-hidden="true">

@@ -14,7 +14,99 @@
       "image": "/images/home/villa-1br.webp",
       "tagline": "Private pool villa with ocean views in Uluwatu, Bali",
       "badge": "For Rent",
-      "feature": "Private Pool"
+      "feature": "Private Pool",
+      "cloudinaryHero": {
+        "publicId": "bali-luxe/luxury-1br-villa/hero",
+        "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489395/bali-luxe/luxury-1br-villa/hero.webp",
+        "width": 1231,
+        "height": 1562,
+        "format": "webp",
+        "bytes": 336122,
+        "originalSize": 287634,
+        "optimizedSize": 336122
+      },
+      "cloudinaryPhotos": [
+        {
+          "publicId": "bali-luxe/luxury-1br-villa/photo-1",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489398/bali-luxe/luxury-1br-villa/photo-1.webp",
+          "width": 1231,
+          "height": 1562,
+          "format": "webp",
+          "bytes": 336122,
+          "originalSize": 287634,
+          "optimizedSize": 336122
+        },
+        {
+          "publicId": "bali-luxe/luxury-1br-villa/photo-2",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489400/bali-luxe/luxury-1br-villa/photo-2.webp",
+          "width": 2560,
+          "height": 1441,
+          "format": "webp",
+          "bytes": 686816,
+          "originalSize": 705302,
+          "optimizedSize": 686816
+        },
+        {
+          "publicId": "bali-luxe/luxury-1br-villa/photo-3",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489402/bali-luxe/luxury-1br-villa/photo-3.webp",
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "bytes": 272618,
+          "originalSize": 205100,
+          "optimizedSize": 272618
+        },
+        {
+          "publicId": "bali-luxe/luxury-1br-villa/photo-4",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489404/bali-luxe/luxury-1br-villa/photo-4.webp",
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "bytes": 253910,
+          "originalSize": 184184,
+          "optimizedSize": 253910
+        },
+        {
+          "publicId": "bali-luxe/luxury-1br-villa/photo-5",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489406/bali-luxe/luxury-1br-villa/photo-5.webp",
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "bytes": 261138,
+          "originalSize": 189518,
+          "optimizedSize": 261138
+        },
+        {
+          "publicId": "bali-luxe/luxury-1br-villa/photo-6",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489409/bali-luxe/luxury-1br-villa/photo-6.webp",
+          "width": 2560,
+          "height": 2301,
+          "format": "webp",
+          "bytes": 1133528,
+          "originalSize": 881014,
+          "optimizedSize": 1133528
+        },
+        {
+          "publicId": "bali-luxe/luxury-1br-villa/photo-7",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489411/bali-luxe/luxury-1br-villa/photo-7.webp",
+          "width": 2560,
+          "height": 1705,
+          "format": "webp",
+          "bytes": 289080,
+          "originalSize": 219290,
+          "optimizedSize": 289080
+        },
+        {
+          "publicId": "bali-luxe/luxury-1br-villa/photo-8",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489412/bali-luxe/luxury-1br-villa/photo-8.webp",
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "bytes": 250168,
+          "originalSize": 185198,
+          "optimizedSize": 250168
+        }
+      ]
     },
     {
       "slug": "palazzo-estate",
@@ -29,7 +121,99 @@
       "image": "/images/home/villa-palazzo.webp",
       "tagline": "Luxury family compound estate with private lush garden oasis",
       "badge": "For Rent",
-      "feature": "Private Garden & Compound"
+      "feature": "Private Garden & Compound",
+      "cloudinaryHero": {
+        "publicId": "bali-luxe/palazzo-estate/hero",
+        "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489414/bali-luxe/palazzo-estate/hero.webp",
+        "width": 1920,
+        "height": 2208,
+        "format": "webp",
+        "bytes": 589658,
+        "originalSize": 999374,
+        "optimizedSize": 589658
+      },
+      "cloudinaryPhotos": [
+        {
+          "publicId": "bali-luxe/palazzo-estate/photo-1",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489418/bali-luxe/palazzo-estate/photo-1.webp",
+          "width": 1920,
+          "height": 2208,
+          "format": "webp",
+          "bytes": 589658,
+          "originalSize": 999374,
+          "optimizedSize": 589658
+        },
+        {
+          "publicId": "bali-luxe/palazzo-estate/photo-2",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489420/bali-luxe/palazzo-estate/photo-2.webp",
+          "width": 1707,
+          "height": 2560,
+          "format": "webp",
+          "bytes": 287000,
+          "originalSize": 206060,
+          "optimizedSize": 287000
+        },
+        {
+          "publicId": "bali-luxe/palazzo-estate/photo-3",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489422/bali-luxe/palazzo-estate/photo-3.webp",
+          "width": 2088,
+          "height": 2560,
+          "format": "webp",
+          "bytes": 208342,
+          "originalSize": 149144,
+          "optimizedSize": 208342
+        },
+        {
+          "publicId": "bali-luxe/palazzo-estate/photo-4",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489425/bali-luxe/palazzo-estate/photo-4.webp",
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "bytes": 374222,
+          "originalSize": 272076,
+          "optimizedSize": 374222
+        },
+        {
+          "publicId": "bali-luxe/palazzo-estate/photo-5",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489427/bali-luxe/palazzo-estate/photo-5.webp",
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "bytes": 329278,
+          "originalSize": 252976,
+          "optimizedSize": 329278
+        },
+        {
+          "publicId": "bali-luxe/palazzo-estate/photo-6",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489429/bali-luxe/palazzo-estate/photo-6.webp",
+          "width": 2560,
+          "height": 1706,
+          "format": "webp",
+          "bytes": 331018,
+          "originalSize": 248866,
+          "optimizedSize": 331018
+        },
+        {
+          "publicId": "bali-luxe/palazzo-estate/photo-7",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489430/bali-luxe/palazzo-estate/photo-7.webp",
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "bytes": 192600,
+          "originalSize": 140926,
+          "optimizedSize": 192600
+        },
+        {
+          "publicId": "bali-luxe/palazzo-estate/photo-8",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489432/bali-luxe/palazzo-estate/photo-8.webp",
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "bytes": 228236,
+          "originalSize": 174996,
+          "optimizedSize": 228236
+        }
+      ]
     },
     {
       "slug": "cliffside-sanctuary-rental",
@@ -104,7 +288,99 @@
       "image": "/images/home/villa-rooftop.webp",
       "tagline": "Luxury clifftop villa with private panoramic sunset rooftop",
       "badge": "For Sale",
-      "feature": "Ocean View Rooftop"
+      "feature": "Ocean View Rooftop",
+      "cloudinaryHero": {
+        "publicId": "bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/hero",
+        "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489433/bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/hero.webp",
+        "width": 1920,
+        "height": 1080,
+        "format": "webp",
+        "bytes": 520226,
+        "originalSize": 527264,
+        "optimizedSize": 520226
+      },
+      "cloudinaryPhotos": [
+        {
+          "publicId": "bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/photo-1",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489436/bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/photo-1.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 520226,
+          "originalSize": 527264,
+          "optimizedSize": 520226
+        },
+        {
+          "publicId": "bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/photo-2",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489438/bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/photo-2.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 305052,
+          "originalSize": 328746,
+          "optimizedSize": 305052
+        },
+        {
+          "publicId": "bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/photo-3",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489440/bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/photo-3.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 477386,
+          "originalSize": 500666,
+          "optimizedSize": 477386
+        },
+        {
+          "publicId": "bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/photo-4",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489442/bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/photo-4.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 506384,
+          "originalSize": 523736,
+          "optimizedSize": 506384
+        },
+        {
+          "publicId": "bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/photo-5",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489444/bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/photo-5.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 519866,
+          "originalSize": 527556,
+          "optimizedSize": 519866
+        },
+        {
+          "publicId": "bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/photo-6",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489446/bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/photo-6.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 528492,
+          "originalSize": 535906,
+          "optimizedSize": 528492
+        },
+        {
+          "publicId": "bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/photo-7",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489448/bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/photo-7.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 622854,
+          "originalSize": 627188,
+          "optimizedSize": 622854
+        },
+        {
+          "publicId": "bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/photo-8",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489451/bali-luxe/3-bedroom-rooftop-ocean-view-villa-for-sale/photo-8.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 578792,
+          "originalSize": 581344,
+          "optimizedSize": 578792
+        }
+      ]
     },
     {
       "slug": "large-3-bedroom-private-pool-villa-for-sale",
@@ -119,7 +395,99 @@
       "image": "/images/home/villa-palazzo.webp",
       "tagline": "Expansive private estate with 14m swimming pool and tropical landscaping",
       "badge": "For Sale",
-      "feature": "Private Pool & Garden"
+      "feature": "Private Pool & Garden",
+      "cloudinaryHero": {
+        "publicId": "bali-luxe/large-3-bedroom-private-pool-villa-for-sale/hero",
+        "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489452/bali-luxe/large-3-bedroom-private-pool-villa-for-sale/hero.webp",
+        "width": 1920,
+        "height": 1080,
+        "format": "webp",
+        "bytes": 448080,
+        "originalSize": 460550,
+        "optimizedSize": 448080
+      },
+      "cloudinaryPhotos": [
+        {
+          "publicId": "bali-luxe/large-3-bedroom-private-pool-villa-for-sale/photo-1",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489455/bali-luxe/large-3-bedroom-private-pool-villa-for-sale/photo-1.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 448080,
+          "originalSize": 460550,
+          "optimizedSize": 448080
+        },
+        {
+          "publicId": "bali-luxe/large-3-bedroom-private-pool-villa-for-sale/photo-2",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489458/bali-luxe/large-3-bedroom-private-pool-villa-for-sale/photo-2.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 205080,
+          "originalSize": 230366,
+          "optimizedSize": 205080
+        },
+        {
+          "publicId": "bali-luxe/large-3-bedroom-private-pool-villa-for-sale/photo-3",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489459/bali-luxe/large-3-bedroom-private-pool-villa-for-sale/photo-3.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 723338,
+          "originalSize": 721834,
+          "optimizedSize": 723338
+        },
+        {
+          "publicId": "bali-luxe/large-3-bedroom-private-pool-villa-for-sale/photo-4",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489462/bali-luxe/large-3-bedroom-private-pool-villa-for-sale/photo-4.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 469756,
+          "originalSize": 487024,
+          "optimizedSize": 469756
+        },
+        {
+          "publicId": "bali-luxe/large-3-bedroom-private-pool-villa-for-sale/photo-5",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489463/bali-luxe/large-3-bedroom-private-pool-villa-for-sale/photo-5.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 303652,
+          "originalSize": 331660,
+          "optimizedSize": 303652
+        },
+        {
+          "publicId": "bali-luxe/large-3-bedroom-private-pool-villa-for-sale/photo-6",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489464/bali-luxe/large-3-bedroom-private-pool-villa-for-sale/photo-6.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 390746,
+          "originalSize": 403540,
+          "optimizedSize": 390746
+        },
+        {
+          "publicId": "bali-luxe/large-3-bedroom-private-pool-villa-for-sale/photo-7",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489466/bali-luxe/large-3-bedroom-private-pool-villa-for-sale/photo-7.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 470742,
+          "originalSize": 480842,
+          "optimizedSize": 470742
+        },
+        {
+          "publicId": "bali-luxe/large-3-bedroom-private-pool-villa-for-sale/photo-8",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489467/bali-luxe/large-3-bedroom-private-pool-villa-for-sale/photo-8.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 99692,
+          "originalSize": 131252,
+          "optimizedSize": 99692
+        }
+      ]
     },
     {
       "slug": "2-bed-villa-rooftop-ocean-view-for-sale",
@@ -134,7 +502,99 @@
       "image": "/images/home/villa-1br.webp",
       "tagline": "Contemporary ocean-facing turnkey villa with high rental yield",
       "badge": "For Sale",
-      "feature": "Modern Luxury Villa"
+      "feature": "Modern Luxury Villa",
+      "cloudinaryHero": {
+        "publicId": "bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/hero",
+        "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489469/bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/hero.webp",
+        "width": 1920,
+        "height": 2208,
+        "format": "webp",
+        "bytes": 589658,
+        "originalSize": 999374,
+        "optimizedSize": 589658
+      },
+      "cloudinaryPhotos": [
+        {
+          "publicId": "bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/photo-1",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489472/bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/photo-1.webp",
+          "width": 1920,
+          "height": 2208,
+          "format": "webp",
+          "bytes": 589658,
+          "originalSize": 999374,
+          "optimizedSize": 589658
+        },
+        {
+          "publicId": "bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/photo-2",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489475/bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/photo-2.webp",
+          "width": 1707,
+          "height": 2560,
+          "format": "webp",
+          "bytes": 287000,
+          "originalSize": 206060,
+          "optimizedSize": 287000
+        },
+        {
+          "publicId": "bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/photo-3",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489477/bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/photo-3.webp",
+          "width": 2560,
+          "height": 1706,
+          "format": "webp",
+          "bytes": 331018,
+          "originalSize": 248866,
+          "optimizedSize": 331018
+        },
+        {
+          "publicId": "bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/photo-4",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489479/bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/photo-4.webp",
+          "width": 2088,
+          "height": 2560,
+          "format": "webp",
+          "bytes": 208342,
+          "originalSize": 149144,
+          "optimizedSize": 208342
+        },
+        {
+          "publicId": "bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/photo-5",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489481/bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/photo-5.webp",
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "bytes": 374222,
+          "originalSize": 272076,
+          "optimizedSize": 374222
+        },
+        {
+          "publicId": "bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/photo-6",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489483/bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/photo-6.webp",
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "bytes": 215278,
+          "originalSize": 160562,
+          "optimizedSize": 215278
+        },
+        {
+          "publicId": "bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/photo-7",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489484/bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/photo-7.webp",
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "bytes": 205944,
+          "originalSize": 152902,
+          "optimizedSize": 205944
+        },
+        {
+          "publicId": "bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/photo-8",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489486/bali-luxe/2-bed-villa-rooftop-ocean-view-for-sale/photo-8.webp",
+          "width": 2560,
+          "height": 1707,
+          "format": "webp",
+          "bytes": 264608,
+          "originalSize": 202178,
+          "optimizedSize": 264608
+        }
+      ]
     },
     {
       "slug": "freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view",
@@ -150,7 +610,99 @@
       "image": "/images/home/why-choose-beach-clean.jpg",
       "tagline": "Rare cliff-front plot in Melasti with unobstructed 180° Indian Ocean horizon",
       "badge": "Freehold Land",
-      "feature": "180° Panoramic Ocean View"
+      "feature": "180° Panoramic Ocean View",
+      "cloudinaryHero": {
+        "publicId": "bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/hero",
+        "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489489/bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/hero.webp",
+        "width": 1920,
+        "height": 1080,
+        "format": "webp",
+        "bytes": 297424,
+        "originalSize": 324424,
+        "optimizedSize": 297424
+      },
+      "cloudinaryPhotos": [
+        {
+          "publicId": "bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/photo-1",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489491/bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/photo-1.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 297424,
+          "originalSize": 324424,
+          "optimizedSize": 297424
+        },
+        {
+          "publicId": "bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/photo-2",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489492/bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/photo-2.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 292364,
+          "originalSize": 324824,
+          "optimizedSize": 292364
+        },
+        {
+          "publicId": "bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/photo-3",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489494/bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/photo-3.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 470064,
+          "originalSize": 477816,
+          "optimizedSize": 470064
+        },
+        {
+          "publicId": "bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/photo-4",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489496/bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/photo-4.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 332368,
+          "originalSize": 351238,
+          "optimizedSize": 332368
+        },
+        {
+          "publicId": "bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/photo-5",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489498/bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/photo-5.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 490360,
+          "originalSize": 496730,
+          "optimizedSize": 490360
+        },
+        {
+          "publicId": "bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/photo-6",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489499/bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/photo-6.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 264210,
+          "originalSize": 287580,
+          "optimizedSize": 264210
+        },
+        {
+          "publicId": "bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/photo-7",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489500/bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/photo-7.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 273902,
+          "originalSize": 308444,
+          "optimizedSize": 273902
+        },
+        {
+          "publicId": "bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/photo-8",
+          "url": "https://res.cloudinary.com/dvm34nab/image/upload/v1796489502/bali-luxe/freehold-land-for-sale-in-melasti-uluwatu-180-ocean-view/photo-8.webp",
+          "width": 1920,
+          "height": 1080,
+          "format": "webp",
+          "bytes": 315422,
+          "originalSize": 345884,
+          "optimizedSize": 315422
+        }
+      ]
     },
     {
       "slug": "clifftop-luxury-compound-sale",

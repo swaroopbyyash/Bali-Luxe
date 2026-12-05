@@ -6,6 +6,7 @@ import CatalogueCard from './CatalogueCard';
 import QuickViewDrawer from './QuickViewDrawer';
 import ListingImage from './ListingImage';
 import LikeButton from './LikeButton';
+import { getListingHeroSrc } from '@/lib/media';
 
 function getPriceString(price) {
   if (!price) return '';
@@ -260,8 +261,8 @@ export default function PropertyCatalogue({
           /* Architectural Ledger View */
           <div className="view-ledger">
             {filteredListings.map((listing, idx) => {
-              const { slug, title, status, price, beds, baths, area, cloudinaryHero, hero } = listing;
-              const photo = cloudinaryHero?.publicId || hero || 'cld-sample-5';
+              const { slug, title, status, price, beds, baths, area } = listing;
+              const photo = getListingHeroSrc(listing, 'cld-sample-5');
               const detailUrl = status === 'for-sale' ? `/villas-for-sale/${slug}` : `/our-villas/${slug}`;
               const folio = `REF. BL-${String(idx + 1).padStart(2, '0')}`;
 

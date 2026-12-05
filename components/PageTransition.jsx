@@ -14,8 +14,10 @@ export default function PageTransition({ children }) {
     }
   }, [pathname]);
 
+  // Keep a stable wrapper key so React reconciles route segments in place
+  // instead of unmounting and remounting the entire <main> tree on navigation.
   return (
-    <div key={pathname} className="page-blend-wrapper">
+    <div className="page-blend-wrapper">
       {children}
     </div>
   );

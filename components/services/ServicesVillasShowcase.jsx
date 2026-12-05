@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, useEffect } from 'react';
-import Image from 'next/image';
+import Image from '@/components/OptimizedImage';
 import Link from 'next/link';
 import { Bed, Bath, Maximize2, ArrowRight, ArrowLeft, ArrowUpRight } from 'lucide-react';
 import LikeButton from '@/components/LikeButton';

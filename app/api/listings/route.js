@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { getDb } from '@/lib/db/mongodb';
 import { requireAdmin } from '@/lib/auth';
 
@@ -59,6 +60,11 @@ export async function POST(request) {
     };
 
     const result = await listingsCol.insertOne(newListing);
+    revalidatePath('/our-villas');
+    revalidatePath('/villas-for-sale');
+    revalidatePath('/invest-in-bali');
+    revalidatePath(`/our-villas/${body.slug}`);
+    revalidatePath(`/villas-for-sale/${body.slug}`);
     return NextResponse.json({ success: true, insertedId: result.insertedId, listing: newListing }, { status: 201 });
   } catch (error) {
     console.error('Error creating listing:', error);

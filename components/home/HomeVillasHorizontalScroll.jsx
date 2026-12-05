@@ -1,8 +1,9 @@
 'use client';
 
 import { useRef, useState, useEffect } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
+import OptimizedImage from '@/components/OptimizedImage';
+import { getListingHeroSrc } from '@/lib/media';
 import { Bed, Bath, Maximize2, ArrowRight, ArrowLeft, ArrowUpRight } from 'lucide-react';
 import LikeButton from '@/components/LikeButton';
 import Magnetic from '@/components/motion/Magnetic';
@@ -109,11 +110,12 @@ export default function HomeVillasHorizontalScroll({ initialVillas }) {
                     className="home-ref-card-img-link"
                     aria-label={`View ${villa.title}`}
                   >
-                    <Image
-                      src={villa.image}
+                    <OptimizedImage
+                      src={getListingHeroSrc(villa)}
                       alt={villa.title}
                       width={560}
                       height={380}
+                      sizes="(max-width: 640px) 90vw, 400px"
                       className="home-ref-card-img"
                     />
                     {/* Reference Dots Badge */}

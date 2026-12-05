@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Bed, Bath, Maximize2, Compass, ShieldCheck, ArrowUpRight } from 'lucide-react';
 import ListingImage from './ListingImage';
 import LikeButton from './LikeButton';
+import { getListingHeroSrc } from '@/lib/media';
 
 export default function ListingCard({ listing }) {
   if (!listing) return null;
@@ -21,7 +22,7 @@ export default function ListingCard({ listing }) {
     hero,
   } = listing;
 
-  const imageSrc = cloudinaryHero?.publicId || hero || 'cld-sample-5';
+  const imageSrc = getListingHeroSrc(listing, 'cld-sample-5');
   const detailUrl = status === 'for-sale' ? `/villas-for-sale/${slug}` : `/our-villas/${slug}`;
 
   // Parse price into amount & period/type to match "$3,095 /month" or "IDR 25M/month"

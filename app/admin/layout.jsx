@@ -1,3 +1,4 @@
+import './admin.css';
 import AdminGate from '@/components/AdminGate';
 
 export const metadata = {

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import OptimizedImage from '@/components/OptimizedImage';
 
 export default function FounderLetterSection() {
   return (
@@ -20,13 +21,12 @@ export default function FounderLetterSection() {
               boxShadow: '0 16px 36px rgba(15,20,32,0.08)',
             }}
           >
-            <img
+            <OptimizedImage
               src="/assets/media/images/2025_12_a1-scaled.webp"
               alt="Bali Luxe Founder"
-              loading="lazy"
+              fill
+              sizes="(max-width: 768px) 100vw, 480px"
               style={{
-                width: '100%',
-                height: '100%',
                 objectFit: 'cover',
                 display: 'block',
               }}

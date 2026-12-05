@@ -39,7 +39,8 @@ export default async function sitemap() {
 
   try {
     const blogsRaw = await fs.readFile(path.join(process.cwd(), 'content', 'blogs.json'), 'utf8');
-    const blogs = JSON.parse(blogsRaw)?.blogs || [];
+    const parsedBlogs = JSON.parse(blogsRaw);
+    const blogs = Array.isArray(parsedBlogs) ? parsedBlogs : parsedBlogs?.blogs || [];
     for (const post of blogs) {
       if (!post?.slug) continue;
       dynamicRoutes.push({

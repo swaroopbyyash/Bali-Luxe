@@ -1,13 +1,13 @@
-import Image from 'next/image';
+import Image from '@/components/OptimizedImage';
 import Link from 'next/link';
 import { Home, Building2, Globe, ArrowUpRight, ArrowRight } from 'lucide-react';
 import ListingCard from '@/components/ListingCard';
 import ContactForm from '@/components/ContactForm';
 import NewsletterBanner from '@/components/newsletter/NewsletterBanner';
 import Reveal from '@/components/motion/Reveal';
-import { getDb } from '@/lib/db/mongodb';
+import { getSalesListings } from '@/lib/data/listings';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata = {
   title: 'Invest in Bali — Curated Real Estate & Investment | Bali Luxe',
@@ -20,30 +20,6 @@ export const metadata = {
     images: [{ url: '/images/sales/sales-hero.webp' }],
   },
 };
-
-async function getSalesListings() {
-  try {
-    const db = await getDb();
-    const listings = await db.collection('listings').find({ status: 'for-sale' }).toArray();
-    if (listings && listings.length > 0) {
-      return JSON.parse(JSON.stringify(listings));
-    }
-  } catch (e) {
-    console.warn('Using fallback sales listings:', e.message);
-  }
-
-  // Fallback to content/listings.json
-  try {
-    const fs = await import('fs/promises');
-    const path = await import('path');
-    const filePath = path.join(process.cwd(), 'content', 'listings.json');
-    const content = await fs.readFile(filePath, 'utf-8');
-    const data = JSON.parse(content);
-    return (data.listings || []).filter((l) => l.status === 'for-sale');
-  } catch {
-    return [];
-  }
-}
 
 const propertyTypes = ['Villas', 'Commercial Spaces', 'Land', 'Resale Properties'];
 

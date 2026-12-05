@@ -35,8 +35,9 @@ import {
   Zap,
   Sparkles,
 } from 'lucide-react';
-import Image from 'next/image';
+import OptimizedImage from '@/components/OptimizedImage';
 import ListingImage from './ListingImage';
+import { getListingGallerySrcs, getListingHeroSrc } from '@/lib/media';
 import LikeButton from './LikeButton';
 import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
 import PropertyWhatsAppNotification from '@/components/villas/PropertyWhatsAppNotification';
@@ -114,28 +115,8 @@ export default function ListingDetailView({ listing, relatedListings = [], bread
     return 'Price on request';
   }, [price]);
 
-  // Aggregate all photos
-  const allPhotos = [];
-  if (cloudinaryHero?.publicId) allPhotos.push(cloudinaryHero.publicId);
-  else if (hero) allPhotos.push(hero);
-  else if (listing.image) allPhotos.push(listing.image);
-
-  if (cloudinaryPhotos.length > 0) {
-    cloudinaryPhotos.forEach((p) => {
-      if (p.publicId && !allPhotos.includes(p.publicId)) {
-        allPhotos.push(p.publicId);
-      }
-    });
-  }
-  if (photos && photos.length > 0) {
-    photos.forEach((p) => {
-      if (p && !allPhotos.includes(p)) {
-        allPhotos.push(p);
-      }
-    });
-  }
-
-  if (allPhotos.length === 0) allPhotos.push('/images/home/villa-1br.webp');
+  // Aggregate all valid photos (prioritize Cloudinary photos; exclude unservable assets/ paths)
+  const allPhotos = getListingGallerySrcs(listing, '/images/home/villa-1br.webp');
 
   const totalPhotos = allPhotos.length;
   const prevPhotoIdx = (activePhotoIdx - 1 + totalPhotos) % totalPhotos;
@@ -306,7 +287,7 @@ export default function ListingDetailView({ listing, relatedListings = [], bread
           <div>
             {/* Managed By Row */}
             <div className="listing-v2-host-inline" style={{ marginTop: 0 }}>
-              <Image
+              <OptimizedImage
                 src="/images/home/avatars/avatar-1.webp"
                 alt="Bali Luxe Management"
                 width={26}
@@ -719,7 +700,7 @@ export default function ListingDetailView({ listing, relatedListings = [], bread
             {/* Separate Concierge / Manager Card Below */}
             <div className="listing-v2-manager-card">
               <div className="listing-v2-manager-left">
-                <Image
+                <OptimizedImage
                   src="/images/home/avatars/avatar-1.webp"
                   alt="Bali Luxe Concierge"
                   width={42}
@@ -800,12 +781,7 @@ export default function ListingDetailView({ listing, relatedListings = [], bread
               <div className="listing-rec-track" ref={recTrackRef}>
                 {relatedListings.map((item) => {
                   const itemHref = isSale ? `/villas-for-sale/${item.slug}` : `/our-villas/${item.slug}`;
-                  const itemImg =
-                    item.image ||
-                    (item.images && item.images[0]) ||
-                    item.cloudinaryHero?.publicId ||
-                    item.hero ||
-                    '/images/home/villa-1br.webp';
+                  const itemImg = getListingHeroSrc(item, '/images/home/villa-1br.webp');
                   const itemPrice = typeof item.price === 'string'
                     ? item.price
                     : item.price?.value

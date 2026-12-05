@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { getDb } from '@/lib/db/mongodb';
 import { requireAdmin } from '@/lib/auth';
 
@@ -45,6 +46,8 @@ export async function PUT(request, { params }) {
       return NextResponse.json({ success: false, error: 'Post not found' }, { status: 404 });
     }
 
+    revalidatePath('/blog');
+    revalidatePath(`/blog/${slug}`);
     return NextResponse.json({ success: true, message: 'Post updated successfully' });
   } catch (error) {
     console.error('Error updating blog:', error);
@@ -68,6 +71,8 @@ export async function DELETE(request, { params }) {
       return NextResponse.json({ success: false, error: 'Post not found' }, { status: 404 });
     }
 
+    revalidatePath('/blog');
+    revalidatePath(`/blog/${slug}`);
     return NextResponse.json({ success: true, message: 'Post deleted successfully' });
   } catch (error) {
     console.error('Error deleting blog:', error);

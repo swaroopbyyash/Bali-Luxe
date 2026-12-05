@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { getDb } from '@/lib/db/mongodb';
 import { requireAdmin } from '@/lib/auth';
 
@@ -48,6 +49,11 @@ export async function PUT(request, { params }) {
       return NextResponse.json({ success: false, error: 'Listing not found' }, { status: 404 });
     }
 
+    revalidatePath('/our-villas');
+    revalidatePath('/villas-for-sale');
+    revalidatePath('/invest-in-bali');
+    revalidatePath(`/our-villas/${slug}`);
+    revalidatePath(`/villas-for-sale/${slug}`);
     return NextResponse.json({ success: true, message: 'Listing updated successfully' });
   } catch (error) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
@@ -69,6 +75,11 @@ export async function DELETE(request, { params }) {
       return NextResponse.json({ success: false, error: 'Listing not found' }, { status: 404 });
     }
 
+    revalidatePath('/our-villas');
+    revalidatePath('/villas-for-sale');
+    revalidatePath('/invest-in-bali');
+    revalidatePath(`/our-villas/${slug}`);
+    revalidatePath(`/villas-for-sale/${slug}`);
     return NextResponse.json({ success: true, message: 'Listing deleted successfully' });
   } catch (error) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });

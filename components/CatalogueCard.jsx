@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ChevronLeft, ChevronRight, Eye, Bed, Bath, Maximize2, Compass, ShieldCheck, ArrowUpRight } from 'lucide-react';
 import ListingImage from './ListingImage';
 import LikeButton from './LikeButton';
+import { getListingGallerySrcs } from '@/lib/media';
 
 
 export default function CatalogueCard({ listing, onQuickView, folioNumber, viewMode = 'grid-3' }) {
@@ -26,26 +27,8 @@ export default function CatalogueCard({ listing, onQuickView, folioNumber, viewM
     photos = [],
   } = listing;
 
-  // Aggregate all valid photos
-  const allPhotos = [];
-  if (cloudinaryHero?.publicId) allPhotos.push(cloudinaryHero.publicId);
-  else if (hero) allPhotos.push(hero);
-
-  if (cloudinaryPhotos.length > 0) {
-    cloudinaryPhotos.forEach((p) => {
-      if (p.publicId && !allPhotos.includes(p.publicId)) {
-        allPhotos.push(p.publicId);
-      }
-    });
-  } else if (photos.length > 0) {
-    photos.forEach((p) => {
-      if (p && !allPhotos.includes(p)) {
-        allPhotos.push(p);
-      }
-    });
-  }
-
-  if (allPhotos.length === 0) allPhotos.push('cld-sample-5');
+  // Aggregate all valid photos (prioritize Cloudinary)
+  const allPhotos = getListingGallerySrcs(listing, 'cld-sample-5');
 
   const currentPhoto = allPhotos[photoIndex] || allPhotos[0];
   const detailUrl = status === 'for-sale' ? `/villas-for-sale/${slug}` : `/our-villas/${slug}`;

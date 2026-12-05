@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/OptimizedImage';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import GetInTouchSection from '@/components/contact/GetInTouchSection';
@@ -266,9 +266,11 @@ export default function AboutUsPage() {
                     className="services-who-img"
                   />
                   <div className="services-who-gradient" aria-hidden="true" />
-                  <img
+                  <Image
                     src={item.icon}
                     alt=""
+                    width={26}
+                    height={26}
                     aria-hidden="true"
                     loading="lazy"
                     className="about-approach-subtle-icon"

@@ -1,10 +1,10 @@
-import { getDb } from '@/lib/db/mongodb';
 import Link from 'next/link';
 import ListingImage from '@/components/ListingImage';
 import NewsletterForm from '@/components/NewsletterForm';
 import { Calendar, ArrowRight } from 'lucide-react';
+import { getAllBlogs } from '@/lib/data/blogs';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata = {
   title: 'The Bali Luxe Journal — Villa Management & Real Estate Insights',
@@ -20,18 +20,8 @@ export const metadata = {
   },
 };
 
-async function getBlogs() {
-  try {
-    const db = await getDb();
-    const blogs = await db.collection('blogs').find().sort({ publishedAt: -1 }).toArray();
-    return JSON.parse(JSON.stringify(blogs));
-  } catch {
-    return [];
-  }
-}
-
 export default async function BlogPage() {
-  const blogs = await getBlogs();
+  const blogs = await getAllBlogs();
 
   return (
     <>

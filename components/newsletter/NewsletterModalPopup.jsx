@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import Image from 'next/image';
+import Image from '@/components/OptimizedImage';
 import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
 
 function InstagramIcon({ size = 15 }) {

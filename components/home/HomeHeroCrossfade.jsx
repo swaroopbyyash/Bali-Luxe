@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import Image from 'next/image';
+import OptimizedImage from '@/components/OptimizedImage';
 import VantaBackground from '@/components/motion/VantaBackground';
 
 export default function HomeHeroCrossfade() {
@@ -36,13 +36,12 @@ export default function HomeHeroCrossfade() {
   return (
     <div className="home-hero-bg-wrap" aria-hidden="true">
       {/* Day / Sunset Beach Image */}
-      <Image
+      <OptimizedImage
         src="/images/home/hero-sunset-beach.webp"
         alt="Bali luxury ocean beach at sunset"
         fill
         priority
         sizes="100vw"
-        quality={75}
         className="home-hero-bg-img"
       />
 
@@ -72,13 +71,12 @@ export default function HomeHeroCrossfade() {
           zIndex: 2,
         }}
       >
-        <Image
+        <OptimizedImage
           src="/images/home/hero-night-beach.webp"
           alt="Bali luxury ocean beach at night"
           fill
           loading="lazy"
           sizes="100vw"
-          quality={75}
           className="home-hero-bg-img"
         />
       </div>

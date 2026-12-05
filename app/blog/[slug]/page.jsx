@@ -4,31 +4,27 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, User } from 'lucide-react';
 import ListingImage from '@/components/ListingImage';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { getBlogBySlug, getRelatedBlogs } from '@/lib/data/blogs';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  try {
-    const db = await getDb();
-    const blog = await db.collection('blogs').findOne({ slug });
-    if (!blog) return { title: 'Article Not Found — Bali Luxe' };
-    const image = blog.coverImage || blog.image || '/images/home/hero-sunset-beach.webp';
-    return {
+  const blog = await getBlogBySlug(slug);
+  if (!blog) return { title: 'Article Not Found — Bali Luxe' };
+  const image = blog.coverImage?.url || blog.coverImage || blog.image || '/images/home/hero-sunset-beach.webp';
+  return {
+    title: `${blog.title} — Bali Luxe Journal`,
+    description: blog.excerpt || blog.summary || `Read ${blog.title} on the Bali Luxe Journal.`,
+    alternates: { canonical: `/blog/${slug}` },
+    openGraph: {
+      type: 'article',
       title: `${blog.title} — Bali Luxe Journal`,
       description: blog.excerpt || blog.summary || `Read ${blog.title} on the Bali Luxe Journal.`,
-      alternates: { canonical: `/blog/${slug}` },
-      openGraph: {
-        type: 'article',
-        title: `${blog.title} — Bali Luxe Journal`,
-        description: blog.excerpt || blog.summary || `Read ${blog.title} on the Bali Luxe Journal.`,
-        url: `/blog/${slug}`,
-        images: [{ url: image }],
-      },
-    };
-  } catch {
-    return { title: 'Bali Luxe Journal' };
-  }
+      url: `/blog/${slug}`,
+      images: [{ url: image }],
+    },
+  };
 }
 
 // Pre-generate the article routes for known slugs so they're fast; dynamic fallback covers new ones.
@@ -44,22 +40,10 @@ export async function generateStaticParams() {
 
 export default async function BlogArticlePage({ params }) {
   const { slug } = await params;
-  let blog;
-  let related = [];
-  try {
-    const db = await getDb();
-    blog = await db.collection('blogs').findOne({ slug });
-    if (blog) {
-      related = await db
-        .collection('blogs')
-        .find({ slug: { $ne: slug } })
-        .sort({ publishedAt: -1 })
-        .limit(3)
-        .toArray();
-    }
-  } catch {
-    blog = null;
-  }
+  const [blog, related] = await Promise.all([
+    getBlogBySlug(slug),
+    getRelatedBlogs(slug),
+  ]);
 
   if (!blog) notFound();
 

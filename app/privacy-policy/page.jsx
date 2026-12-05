@@ -67,7 +67,7 @@ export const metadata = {
     title: 'Privacy Policy — Bali Luxe Management',
     description: 'How Bali Luxe Property Management protects your privacy and personal data.',
     url: '/privacy-policy',
-    images: [{ url: '/assets/media/images/2025_12_3625236915-2-scaled.webp', width: 1200, height: 630, alt: 'Bali Luxe Privacy Policy' }],
+    images: [{ url: '/images/home/hero-sunset-beach.webp', width: 1200, height: 630, alt: 'Bali Luxe Privacy Policy' }],
   },
 };
 

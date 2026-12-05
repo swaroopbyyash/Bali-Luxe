@@ -1,10 +1,8 @@
-import Image from 'next/image';
 import SalesNewClient from '@/components/sales/SalesNewClient';
 import NewsletterBanner from '@/components/newsletter/NewsletterBanner';
-import { getDb } from '@/lib/db/mongodb';
-import { getFallbackListings } from '@/lib/listings-fallback';
+import { getSalesListings } from '@/lib/data/listings';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata = {
   title: 'Villas for Sale — Curated Real Estate & Investment in Bali | Bali Luxe',
@@ -17,21 +15,6 @@ export const metadata = {
     images: [{ url: '/images/sales/sales-hero.webp' }],
   },
 };
-
-async function getSalesListings() {
-  try {
-    const db = await getDb();
-    const listings = await db.collection('listings').find({ status: 'for-sale' }).toArray();
-    if (listings && listings.length > 0) {
-      return JSON.parse(JSON.stringify(listings));
-    }
-  } catch (e) {
-    console.warn('DB lookup failed, using bundled fallback:', e.message);
-  }
-
-  // Bundled static fallback (always available on Vercel, no fs needed).
-  return getFallbackListings({ status: 'for-sale' });
-}
 
 export default async function VillasForSalePage() {
   const listings = await getSalesListings();

@@ -11,7 +11,7 @@ export const metadata = {
     description:
       'Terms of use, villa inquiry guidelines, and legal disclaimers for Bali Luxe Property Management.',
     url: '/terms',
-    images: [{ url: '/assets/media/images/2025_12_3625236915-2-scaled.webp', width: 1200, height: 630, alt: 'Bali Luxe Terms & Conditions' }],
+    images: [{ url: '/images/home/hero-sunset-beach.webp', width: 1200, height: 630, alt: 'Bali Luxe Terms & Conditions' }],
   },
 };
 

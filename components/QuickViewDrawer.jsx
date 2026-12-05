@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { X, Bed, Bath, Maximize2, ArrowRight, Share2, ShieldCheck, Sparkles, CheckCircle2 } from 'lucide-react';
 import ListingImage from './ListingImage';
 import LikeButton from './LikeButton';
+import { getListingGallerySrcs } from '@/lib/media';
 import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
 
 export default function QuickViewDrawer({ listing, onClose }) {
@@ -39,24 +40,8 @@ export default function QuickViewDrawer({ listing, onClose }) {
     photos = [],
   } = listing;
 
-  // Aggregate all photos
-  const allPhotoIds = [];
-  if (cloudinaryHero?.publicId) allPhotoIds.push(cloudinaryHero.publicId);
-  else if (hero) allPhotoIds.push(hero);
-
-  if (cloudinaryPhotos.length > 0) {
-    cloudinaryPhotos.forEach((p) => {
-      if (p.publicId && !allPhotoIds.includes(p.publicId)) {
-        allPhotoIds.push(p.publicId);
-      }
-    });
-  } else if (photos.length > 0) {
-    photos.forEach((p) => {
-      if (p && !allPhotoIds.includes(p)) {
-        allPhotoIds.push(p);
-      }
-    });
-  }
+  // Aggregate all valid photos (prioritize Cloudinary)
+  const allPhotoIds = getListingGallerySrcs(listing, 'cld-sample-5');
 
   const currentPhoto = allPhotoIds[activePhotoIdx] || 'cld-sample-5';
   const detailUrl = status === 'for-sale' ? `/villas-for-sale/${slug}` : `/our-villas/${slug}`;

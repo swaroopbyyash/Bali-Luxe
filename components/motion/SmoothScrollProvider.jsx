@@ -18,27 +18,24 @@ export function useLenis() {
 /**
  * SmoothScrollProvider
  *
- * Provides buttery-smooth momentum scrolling across the entire site via Lenis,
- * tightly synchronized with GSAP ScrollTrigger's ticker for zero-jitter,
- * 60/120fps fluid page motion.
+ * Provides smooth momentum scrolling across public pages via Lenis,
+ * synchronized with GSAP ScrollTrigger's ticker. Initializes once across
+ * public route transitions instead of tearing down on every pathname change.
  */
 export default function SmoothScrollProvider({ children }) {
   const [lenisInstance, setLenisInstance] = useState(null);
   const lenisRef = useRef(null);
   const pathname = usePathname();
+  const isAdminRoute = Boolean(pathname?.startsWith('/admin'));
 
   useEffect(() => {
-    // Disable Lenis smooth-scroll hijacking on /admin and touch devices (native GPU scroll is faster on mobile)
-    if (pathname?.startsWith('/admin')) return;
+    if (isAdminRoute) return;
     if (window.matchMedia('(pointer: coarse)').matches) return;
-
-    // Respect user's reduced motion settings
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const lenis = new Lenis({
       duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // smooth exponential ease
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
@@ -50,10 +47,8 @@ export default function SmoothScrollProvider({ children }) {
     lenisRef.current = lenis;
     setLenisInstance(lenis);
 
-    // Keep GSAP ScrollTrigger updated on Lenis scroll
     lenis.on('scroll', ScrollTrigger.update);
 
-    // Synchronize GSAP ticker with Lenis requestAnimationFrame
     const tickerCallback = (time) => {
       lenis.raf(time * 1000);
     };
@@ -67,15 +62,15 @@ export default function SmoothScrollProvider({ children }) {
       lenisRef.current = null;
       setLenisInstance(null);
     };
-  }, [pathname]);
+  }, [isAdminRoute]);
 
-  // When pathname changes, smoothly reset scroll position and refresh ScrollTrigger
   useEffect(() => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         ScrollTrigger.refresh();
       }, 100);
+      return () => clearTimeout(timer);
     }
   }, [pathname]);
 

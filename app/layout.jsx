@@ -1,11 +1,19 @@
 import './globals.css';
 import Script from 'next/script';
+import { Bellefair } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageTransition from '@/components/PageTransition';
 import NewsletterModalPopup from '@/components/newsletter/NewsletterModalPopup';
 import SmoothScrollProvider from '@/components/motion/SmoothScrollProvider';
 import IconMicroInteractions from '@/components/motion/IconMicroInteractions';
+
+const bellefair = Bellefair({
+  weight: '400',
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-bellefair',
+});
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://baliluxe.com').replace(/\/$/, '');
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
@@ -69,14 +77,8 @@ const ORGANIZATION_SCHEMA = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={bellefair.variable}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Bellefair&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_SCHEMA) }}

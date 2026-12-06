@@ -2,12 +2,33 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+function isSoftwareWebGL() {
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    if (!gl) return true;
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    if (ext) {
+      const renderer = String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '');
+      if (/swiftshader|llvmpipe|software|basic render/i.test(renderer)) {
+        return true;
+      }
+    }
+    return false;
+  } catch {
+    return true;
+  }
+}
+
 /**
  * VantaBackground
  *
  * Renders an interactive 3D WebGL ambient background using Vanta.js & Three.js.
- * Lazy-initializes when approaching the viewport and pauses its WebGL
- * animation loop whenever scrolled off-screen or when the tab is hidden.
+ * - Skips on reduced-motion, mobile viewports, data-saver, and software WebGL renderers.
+ * - Defers Three.js bundle download & WebGL context creation until the user's first
+ *   interaction (pointer/wheel/scroll/key) AND until approaching the viewport.
+ * - Pauses its RAF loop whenever scrolled off-screen or when the tab is hidden,
+ *   and caps render cadence at ~30fps for smooth motion with minimal CPU/GPU draw.
  */
 export default function VantaBackground({
   effect = 'waves', // 'waves' | 'fog' | 'net'
@@ -33,8 +54,8 @@ export default function VantaBackground({
   const isVisibleRef = useRef(false);
   const isPausedRef = useRef(true);
   const [hasEntered, setHasEntered] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
 
-  // Sync Vanta's internal requestAnimationFrame loop with viewport & tab visibility
   const syncPlayback = () => {
     const instance = vantaEffectRef.current;
     if (!instance) return;
@@ -54,7 +75,24 @@ export default function VantaBackground({
     }
   };
 
-  // Observe visibility before even loading Three.js / Vanta
+  // Defer heavy WebGL bundle until first real user interaction
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobileViewport = window.innerWidth < 768;
+    const saveData = Boolean(navigator.connection?.saveData);
+    if (prefersReducedMotion || isMobileViewport || saveData || isSoftwareWebGL()) return;
+
+    const unlock = () => setHasInteracted(true);
+    const events = ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'keydown', 'scroll'];
+    events.forEach((ev) => window.addEventListener(ev, unlock, { passive: true, once: true }));
+
+    return () => {
+      events.forEach((ev) => window.removeEventListener(ev, unlock));
+    };
+  }, []);
+
+  // Observe viewport & tab visibility
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -90,7 +128,7 @@ export default function VantaBackground({
   }, []);
 
   useEffect(() => {
-    if (!hasEntered || typeof window === 'undefined') return;
+    if (!hasEntered || !hasInteracted || typeof window === 'undefined') return;
 
     let isMounted = true;
 
@@ -172,13 +210,19 @@ export default function VantaBackground({
         }
 
         if (instance && isMounted) {
-          // Wrap animationLoop so pausing cancels scheduling cleanly
+          // Cap render cadence at ~30fps and honor off-screen/hidden pausing
           const originalLoop = instance.animationLoop.bind(instance);
-          instance.animationLoop = () => {
+          let lastFrameTime = 0;
+          instance.animationLoop = (now = performance.now()) => {
             if (isPausedRef.current) {
               instance.req = null;
               return;
             }
+            if (now - lastFrameTime < 32) {
+              instance.req = window.requestAnimationFrame(instance.animationLoop);
+              return;
+            }
+            lastFrameTime = now;
             originalLoop();
           };
           vantaEffectRef.current = instance;
@@ -215,7 +259,7 @@ export default function VantaBackground({
         vantaEffectRef.current = null;
       }
     };
-  }, [hasEntered, effect, color, shininess, waveHeight, waveSpeed, zoom, highlightColor, midtoneColor, lowlightColor, baseColor, blurFactor, speed, interactive]);
+  }, [hasEntered, hasInteracted, effect, color, shininess, waveHeight, waveSpeed, zoom, highlightColor, midtoneColor, lowlightColor, baseColor, blurFactor, speed, interactive]);
 
   return (
     <div

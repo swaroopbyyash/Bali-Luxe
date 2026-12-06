@@ -1,27 +1,22 @@
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import Image from '@/components/OptimizedImage';
-import {
-  Bed,
-  Bath,
-  Maximize2,
-  Waves,
-  ArrowRight,
-  Star,
-} from 'lucide-react';
-import {
-  TestimonialSlider,
-  WhyChooseAccordion,
-  HomeQuickContactForm,
-} from '@/components/home/HomeSectionsClient';
+import { ArrowRight } from 'lucide-react';
 import HomeHeroCrossfade from '@/components/home/HomeHeroCrossfade';
-import HomeVillasHorizontalScroll from '@/components/home/HomeVillasHorizontalScroll';
-import HomeSalesShowcase from '@/components/home/HomeSalesShowcase';
-import GetInTouchSection from '@/components/contact/GetInTouchSection';
-import NewsletterBanner from '@/components/newsletter/NewsletterBanner';
-import SubscribeForm from '@/components/SubscribeForm';
 import Reveal from '@/components/motion/Reveal';
 import Magnetic from '@/components/motion/Magnetic';
-import VantaBackground from '@/components/motion/VantaBackground';
+
+const HomeVillasHorizontalScroll = dynamic(() => import('@/components/home/HomeVillasHorizontalScroll'));
+const HomeSalesShowcase = dynamic(() => import('@/components/home/HomeSalesShowcase'));
+const GetInTouchSection = dynamic(() => import('@/components/contact/GetInTouchSection'));
+const NewsletterBanner = dynamic(() => import('@/components/newsletter/NewsletterBanner'));
+const VantaBackground = dynamic(() => import('@/components/motion/VantaBackground'));
+const TestimonialSlider = dynamic(() =>
+  import('@/components/home/HomeSectionsClient').then((m) => m.TestimonialSlider)
+);
+const WhyChooseAccordion = dynamic(() =>
+  import('@/components/home/HomeSectionsClient').then((m) => m.WhyChooseAccordion)
+);
 
 export const metadata = {
   title: 'Bali Luxe Management — Professional Villa Management & Hospitality in Bali',

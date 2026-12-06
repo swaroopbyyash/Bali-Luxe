@@ -2,12 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import 'lenis/dist/lenis.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const SmoothScrollContext = createContext(null);
 
@@ -18,13 +13,14 @@ export function useLenis() {
 /**
  * SmoothScrollProvider
  *
- * Provides smooth momentum scrolling across public pages via Lenis,
- * synchronized with GSAP ScrollTrigger's ticker. Initializes once across
- * public route transitions instead of tearing down on every pathname change.
+ * Defers Lenis + GSAP ScrollTrigger bundle loading until idle/first scroll
+ * so initial paint and TBT stay minimal, then initializes once across public
+ * route transitions.
  */
 export default function SmoothScrollProvider({ children }) {
   const [lenisInstance, setLenisInstance] = useState(null);
   const lenisRef = useRef(null);
+  const scrollTriggerRef = useRef(null);
   const pathname = usePathname();
   const isAdminRoute = Boolean(pathname?.startsWith('/admin'));
 
@@ -33,34 +29,67 @@ export default function SmoothScrollProvider({ children }) {
     if (window.matchMedia('(pointer: coarse)').matches) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 1.6,
-      infinite: false,
-    });
+    let cancelled = false;
+    let lenis = null;
+    let rafId = null;
 
-    lenisRef.current = lenis;
-    setLenisInstance(lenis);
+    async function initSmoothScroll() {
+      const [{ default: Lenis }, { default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import('lenis'),
+        import('gsap'),
+        import('gsap/ScrollTrigger'),
+      ]);
+      if (cancelled) return;
 
-    lenis.on('scroll', ScrollTrigger.update);
+      gsap.registerPlugin(ScrollTrigger);
+      scrollTriggerRef.current = ScrollTrigger;
 
-    const tickerCallback = (time) => {
-      lenis.raf(time * 1000);
+      lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 1.0,
+        touchMultiplier: 1.6,
+        infinite: false,
+      });
+
+      lenisRef.current = lenis;
+      setLenisInstance(lenis);
+
+      lenis.on('scroll', ScrollTrigger.update);
+
+      const raf = (time) => {
+        if (cancelled) return;
+        lenis.raf(time);
+        rafId = window.requestAnimationFrame(raf);
+      };
+      rafId = window.requestAnimationFrame(raf);
+    }
+
+    const startOnInteractionOrIdle = () => {
+      initSmoothScroll();
     };
 
-    gsap.ticker.add(tickerCallback);
-    gsap.ticker.lagSmoothing(0);
+    const idleHandle =
+      typeof window.requestIdleCallback === 'function'
+        ? window.requestIdleCallback(startOnInteractionOrIdle, { timeout: 2500 })
+        : setTimeout(startOnInteractionOrIdle, 1200);
 
     return () => {
-      gsap.ticker.remove(tickerCallback);
-      lenis.destroy();
-      lenisRef.current = null;
-      setLenisInstance(null);
+      cancelled = true;
+      if (typeof window.cancelIdleCallback === 'function' && typeof idleHandle === 'number') {
+        window.cancelIdleCallback(idleHandle);
+      } else {
+        clearTimeout(idleHandle);
+      }
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (lenis) {
+        lenis.destroy();
+        lenisRef.current = null;
+        setLenisInstance(null);
+      }
     };
   }, [isAdminRoute]);
 
@@ -68,7 +97,7 @@ export default function SmoothScrollProvider({ children }) {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
       const timer = setTimeout(() => {
-        ScrollTrigger.refresh();
+        scrollTriggerRef.current?.refresh();
       }, 100);
       return () => clearTimeout(timer);
     }

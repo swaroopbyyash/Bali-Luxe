@@ -4558,6 +4558,7 @@ h2.experience-gallery-title {
   gap: 24px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-left: 4px;
   scroll-behavior: smooth;
   padding: 8px 12px 24px 4px;
   scrollbar-width: none;

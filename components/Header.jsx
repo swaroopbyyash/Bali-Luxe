@@ -111,7 +111,7 @@ export default function Header() {
               alt="Bali Luxe Management"
               width={112}
               height={70}
-              priority
+              loading="eager"
               className={`header-logo-img logo-light ${isTransparent ? 'active' : ''}`}
             />
             <Image
@@ -119,7 +119,7 @@ export default function Header() {
               alt="Bali Luxe Management"
               width={112}
               height={70}
-              priority
+              loading="eager"
               className={`header-logo-img logo-dark ${!isTransparent ? 'active' : ''}`}
             />
           </div>

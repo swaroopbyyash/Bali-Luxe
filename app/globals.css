@@ -169,7 +169,7 @@ h4,
   font-weight: 400;
 }
 
-/* ── Seamless Cinematic Page Blend Transitions ── */
+/* ── Seamless Cinematic Page Blend Transitions (navigation only — keep SSR first paint at opacity: 1 for LCP) ── */
 @keyframes pageBlendDissolve {
   0% {
     opacity: 0;
@@ -182,8 +182,11 @@ h4,
 }
 
 .page-blend-wrapper {
-  animation: pageBlendDissolve 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
   width: 100%;
+}
+
+.page-blend-wrapper.is-navigating {
+  animation: pageBlendDissolve 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
   will-change: opacity, transform;
 }
 

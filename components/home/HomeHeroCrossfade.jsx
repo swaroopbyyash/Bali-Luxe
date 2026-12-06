@@ -41,6 +41,7 @@ export default function HomeHeroCrossfade() {
         alt="Bali luxury ocean beach at sunset"
         fill
         priority
+        fetchPriority="high"
         sizes="100vw"
         className="home-hero-bg-img"
       />

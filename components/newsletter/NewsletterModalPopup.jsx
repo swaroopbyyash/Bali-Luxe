@@ -224,12 +224,12 @@ export default function NewsletterModalPopup() {
                 <div className="bl-modal-social-icons">
                   {/* WhatsApp */}
                   <a
-                    href="https://wa.me/6282230887516?text=Hello%20Bali%20Luxe%20Concierge"
+                    href="https://wa.me/6282230887516?text=Hello%20Bali%20Luxe"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="bl-modal-social-btn bl-modal-whatsapp-btn"
                     aria-label="Chat on WhatsApp"
-                    title="Chat on WhatsApp (+62 822-3088-7516)"
+                    title="Chat on WhatsApp (+62 822 3088 7516)"
                   >
                     <WhatsAppIcon size={14} />
                     <span className="bl-modal-wa-text">WhatsApp</span>

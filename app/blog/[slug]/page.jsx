@@ -59,7 +59,7 @@ export default async function BlogArticlePage({ params }) {
           <Breadcrumbs
             items={[
               { label: 'Home', href: '/' },
-              { label: 'Journal', href: '/blog' },
+              { label: 'Blogs', href: '/blog' },
               { label: blog.title },
             ]}
           />
@@ -77,7 +77,7 @@ export default async function BlogArticlePage({ params }) {
               marginBottom: '20px',
             }}
           >
-            <ArrowLeft size={14} /> Back to Journal
+            <ArrowLeft size={14} /> Back to Blogs
           </Link>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>

@@ -277,22 +277,17 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================
-          SECTION 6: REAL ESTATE SALES (3 Curated Properties for Sale)
-          ============================================================ */}
-      <HomeSalesShowcase />
-
-      {/* ============================================================
-          SECTION 7: GET IN TOUCH (Reference Contact Structure)
+          SECTION 6: GET IN TOUCH (Reference Contact Structure)
           ============================================================ */}
       <GetInTouchSection />
 
       {/* ============================================================
-          SECTION 8: CUSTOMER REVIEWS (Google Customer Reviews Carousel)
+          SECTION 7: CUSTOMER REVIEWS (Google Customer Reviews Carousel)
           ============================================================ */}
       <TestimonialSlider />
 
       {/* ============================================================
-          SECTION 9: WHY CHOOSE BALI LUXE (Seamless Sand Section)
+          SECTION 8: WHY CHOOSE BALI LUXE (Seamless Sand Section)
           ============================================================ */}
       <section className="home-section-sand home-why-sand-section">
         <div className="home-wrap">
@@ -327,6 +322,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ============================================================
+          SECTION 9: REAL ESTATE SALES (Text & CTA Above Newsletter)
+          ============================================================ */}
+      <HomeSalesShowcase />
 
       {/* ============================================================
           SECTION 10: NEWSLETTER (Reference Emerald Banner)

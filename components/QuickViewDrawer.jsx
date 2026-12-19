@@ -58,7 +58,7 @@ export default function QuickViewDrawer({ listing, onClose }) {
   };
 
   const whatsappMessage = encodeURIComponent(
-    `Hello Bali Luxe Concierge, I am inquiring about "${title}" (${price || 'Inquiry'}). Could you provide the full private dossier and availability?`
+    `Hello Bali Luxe, I am inquiring about "${title}" (${price || 'Inquiry'}). Could you provide the full private dossier and availability?`
   );
 
   return (

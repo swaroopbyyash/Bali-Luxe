@@ -167,8 +167,8 @@ export default function ListingDetailView({ listing, relatedListings = [], bread
 
   const whatsappMessage = encodeURIComponent(
     isSale
-      ? `Hello Bali Luxe Concierge, I am inquiring about "${title}" (${formattedPrice}) — ${inquiryType}${checkIn ? ` on ${checkIn}` : ''}. Could you share the private dossier?`
-      : `Hello Bali Luxe Concierge, I am inquiring about "${title}" (${formattedPrice}) for ${guestsLabel}${checkIn ? ` from ${checkIn}` : ''}${checkOut ? ` to ${checkOut}` : ''}. Could you confirm availability?`
+      ? `Hello Bali Luxe, I am inquiring about "${title}" (${formattedPrice}) — ${inquiryType}${checkIn ? ` on ${checkIn}` : ''}. Could you share the private dossier?`
+      : `Hello Bali Luxe, I am inquiring about "${title}" (${formattedPrice}) for ${guestsLabel}${checkIn ? ` from ${checkIn}` : ''}${checkOut ? ` to ${checkOut}` : ''}. Could you confirm availability?`
   );
 
   const secondPhoto = allPhotos.length > 1 ? allPhotos[1] : allPhotos[0];

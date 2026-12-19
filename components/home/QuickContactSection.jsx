@@ -17,7 +17,7 @@ export default function QuickContactSection() {
           {/* Quick Direct Action Buttons */}
           <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '40px' }}>
             <a
-              href="https://wa.me/6282230887516"
+              href="https://wa.me/6282230887516?text=Hello%20Bali%20Luxe"
               target="_blank"
               rel="noopener noreferrer"
               className="btn"
@@ -71,7 +71,7 @@ export default function QuickContactSection() {
             <div>
               <strong style={{ color: 'var(--ink)' }}>Phone:</strong>{' '}
               <a href="tel:+6282230887516" style={{ color: 'inherit' }}>
-                +6282 2308 87516
+                +62 822 3088 7516
               </a>
             </div>
             <div>

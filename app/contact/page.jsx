@@ -63,7 +63,7 @@ export default function ContactPage() {
                   Direct owner &amp; guest coordination with zero platform fees or automated delays.
                 </p>
                 <a
-                  href="https://wa.me/6282230887516"
+                  href="https://wa.me/6282230887516?text=Hello%20Bali%20Luxe"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="contact-caption-wa-link"
@@ -90,13 +90,13 @@ export default function ContactPage() {
               </div>
               <h3 className="contact-channel-title">Call &amp; WhatsApp</h3>
               <div className="contact-channel-line">
-                <a href="https://wa.me/6282230887516" target="_blank" rel="noopener noreferrer" className="contact-channel-link">
-                  +62 822 3088 7516
+                <a href="https://wa.me/6282230887516?text=Hello%20Bali%20Luxe" target="_blank" rel="noopener noreferrer" className="contact-channel-link">
+                  WhatsApp: +62 822 3088 7516
                 </a>
               </div>
               <div className="contact-channel-line">
-                <a href="tel:+628133914946" className="contact-channel-link">
-                  +62 813 3914 946
+                <a href="tel:+6282230887516" className="contact-channel-link">
+                  Call: +62 822 3088 7516
                 </a>
               </div>
             </div>

@@ -93,7 +93,7 @@ export default function VillaManagementSection() {
             </p>
           </div>
           <a
-            href="https://wa.me/6282230887516?text=Hello%20Bali%20Luxe%20Concierge"
+            href="https://wa.me/6282230887516?text=Hello%20Bali%20Luxe"
             target="_blank"
             rel="noopener noreferrer"
             className="btn gold"

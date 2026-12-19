@@ -74,18 +74,9 @@ export default function GetInTouchSection({ className = '' }) {
 
             <div className="git-detail-item">
               <span className="git-detail-label">Phone:</span>
-              <a href="tel:+6281234567890" className="git-detail-value">
-                +62 812 3456 7890
+              <a href="tel:+6282230887516" className="git-detail-value">
+                +62 822 3088 7516
               </a>
-            </div>
-
-            <div className="git-detail-item">
-              <span className="git-detail-label">Address:</span>
-              <div className="git-detail-value address">
-                Jl. Melasti No. 88, Banjar Kelod<br />
-                Ungasan, Uluwatu, Bali 80364<br />
-                Indonesia
-              </div>
             </div>
 
             <div className="git-socials-block">

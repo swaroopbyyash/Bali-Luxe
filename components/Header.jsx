@@ -147,7 +147,7 @@ export default function Header() {
           {/* Pill CTA Button with Magnetic Pull */}
           <Magnetic strength={0.25}>
             <a
-              href="https://wa.me/6282230887516?text=Hello%20Bali%20Luxe%20Concierge"
+              href="https://wa.me/6282230887516?text=Hello%20Bali%20Luxe"
               target="_blank"
               rel="noopener noreferrer"
               className={`header-cta-pill ${isTransparent ? 'pill-transparent' : 'pill-scrolled'}`}
@@ -206,14 +206,14 @@ export default function Header() {
             <div className="mobile-contact-card">
               <div className="concierge-title">Bali Luxe Concierge</div>
               <a
-                href="https://wa.me/6282230887516"
+                href="https://wa.me/6282230887516?text=Hello%20Bali%20Luxe"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mobile-wa-btn"
                 style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
               >
                 <WhatsAppIcon size={16} color="#ffffff" />
-                <span>Chat on WhatsApp (+62 822-3088-7516)</span>
+                <span>Chat on WhatsApp (+62 822 3088 7516)</span>
               </a>
             </div>
           </div>

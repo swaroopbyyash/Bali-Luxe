@@ -44,7 +44,7 @@ export default function PropertyWhatsAppNotification({ title = 'this property', 
   if (!mounted || !isVisible || isDismissed) return null;
 
   const prefilledMessage = encodeURIComponent(
-    `Hello Bali Luxe Concierge, I'm interested about ${title}. Could you please provide more details and availability?`
+    `Hello Bali Luxe, I'm interested about ${title}. Could you please provide more details and availability?`
   );
   const waUrl = `https://wa.me/6282230887516?text=${prefilledMessage}`;
 

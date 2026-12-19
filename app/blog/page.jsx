@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import ListingImage from '@/components/ListingImage';
-import NewsletterForm from '@/components/NewsletterForm';
+import NewsletterBanner from '@/components/newsletter/NewsletterBanner';
 import { Calendar, ArrowRight } from 'lucide-react';
 import { getAllBlogs } from '@/lib/data/blogs';
 
@@ -46,7 +46,7 @@ export default async function BlogPage() {
           ) : (
             <div className="grid g2" style={{ gap: '32px' }}>
               {blogs.map((post) => {
-                const cover = post.coverImage?.publicId || 'cld-sample-5';
+                const cover = post.coverImage?.publicId || post.coverImage?.url || '/images/home/villa-rooftop.webp';
                 return (
                   <Link
                     key={post.slug}
@@ -112,21 +112,8 @@ export default async function BlogPage() {
         </div>
       </section>
 
-      {/* Newsletter Section */}
-      <section className="section-lg section-dark" style={{ padding: '0' }}>
-        <div className="wrap" style={{ maxWidth: '720px', textAlign: 'center', paddingTop: '104px', paddingBottom: '104px' }}>
-          <div className="eyebrow" style={{ color: 'var(--bronze-light)', marginBottom: '14px' }}>The Private Dispatch</div>
-          <h2 className="display" style={{ color: '#fff', marginBottom: '14px' }}>
-            Get curated editorial stories into your inbox
-          </h2>
-          <p style={{ color: 'rgba(255,255,255,0.7)', marginBottom: '32px', fontSize: '15.5px', lineHeight: 1.7 }}>
-            Off-market clifftop opportunities, newly listed sanctuaries, and Bali architectural insights.
-          </p>
-          <div style={{ maxWidth: '480px', margin: '0 auto' }}>
-            <NewsletterForm />
-          </div>
-        </div>
-      </section>
+      {/* Homepage Newsletter Banner */}
+      <NewsletterBanner />
     </>
   );
 }

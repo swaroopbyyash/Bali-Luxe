@@ -83,14 +83,14 @@ export default function Footer() {
                 </a>
 
                 <a
-                  href="https://wa.me/6282230887516"
+                  href="https://wa.me/6282230887516?text=Hello%20Bali%20Luxe"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="footer-contact-link"
                 >
                   <Phone size={15} className="contact-icon" />
                   <span>
-                    Call Us At: <strong className="contact-highlight">+6282230887516</strong>
+                    Call Us At: <strong className="contact-highlight">+62 822 3088 7516</strong>
                   </span>
                 </a>
               </div>
@@ -115,7 +115,7 @@ export default function Footer() {
                 <Link href="/about-us">About Us</Link>
                 <Link href="/services">Services</Link>
                 <Link href="/villas-for-sale">Sales</Link>
-                <Link href="/blog">Journal</Link>
+                <Link href="/blog">Blogs</Link>
                 <Link href="/contact">Contact</Link>
               </nav>
             </div>
@@ -155,7 +155,7 @@ export default function Footer() {
         {/* Floating WhatsApp Card & Button */}
         <Magnetic strength={0.35}>
           <a
-            href="https://wa.me/6282230887516?text=Hello%20Bali%20Luxe%20Concierge"
+            href="https://wa.me/6282230887516?text=Hello%20Bali%20Luxe"
             target="_blank"
             rel="noopener noreferrer"
             className="floating-wa-container"

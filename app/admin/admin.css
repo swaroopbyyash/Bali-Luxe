@@ -898,3 +898,139 @@ body:has(.admin-shell) main {
   gap: var(--space-3);
 }
 
+/* Drag & Drop Ordering (Property Cards + Gallery Photos) */
+.admin-unit-card[draggable="true"] {
+  cursor: grab;
+}
+
+.admin-unit-card[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.admin-unit-thumb img,
+.admin-gallery-item img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.admin-unit-card.is-dragging {
+  opacity: 0.45;
+  transform: scale(0.985);
+}
+
+.admin-unit-card.is-drag-over {
+  border-color: var(--admin-accent);
+  box-shadow: 0 0 0 2px var(--admin-accent), var(--shadow-hover);
+}
+
+.admin-drag-handle {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 2;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  backdrop-filter: blur(8px);
+  background: rgba(18, 20, 24, 0.84);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  user-select: none;
+}
+
+.admin-gallery-dropzone {
+  border: 1px dashed transparent;
+  border-radius: var(--admin-radius-inner);
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+
+.admin-gallery-dropzone.is-file-drop {
+  border-color: var(--admin-accent);
+  background: var(--admin-surface-subtle);
+  padding: 8px;
+}
+
+.admin-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.admin-gallery-item {
+  position: relative;
+  height: 80px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--admin-border-strong);
+  background: var(--admin-surface-subtle);
+  cursor: grab;
+  transition: transform var(--dur-fast) ease, opacity var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+
+.admin-gallery-item:active {
+  cursor: grabbing;
+}
+
+.admin-gallery-item.is-dragging {
+  opacity: 0.4;
+  transform: scale(0.95);
+}
+
+.admin-gallery-item.is-drag-over {
+  border-color: var(--admin-accent);
+  box-shadow: 0 0 0 2px var(--admin-accent);
+}
+
+.admin-gallery-order-pill {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(18, 20, 24, 0.82);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.admin-gallery-remove-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  background: rgba(18, 19, 22, 0.84);
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-gallery-remove-btn:hover {
+  background: #121418;
+}
+
+.admin-gallery-empty {
+  padding: 20px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--admin-text-muted);
+  border: 1px dashed var(--admin-border-strong);
+  border-radius: var(--admin-radius-inner);
+  background: var(--admin-surface);
+}
+

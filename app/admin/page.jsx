@@ -39,7 +39,8 @@ import {
   Download,
   Copy,
   Check,
-  RefreshCw
+  RefreshCw,
+  GripVertical
 } from 'lucide-react';
 import { preOptimizeImageClient } from '@/lib/client-image-optimizer';
 import BookingCalendar from '@/components/BookingCalendar';
@@ -116,6 +117,13 @@ export default function AdminDashboard() {
   const [isListingDrawerOpen, setIsListingDrawerOpen] = useState(false);
   const [selectedListingSlug, setSelectedListingSlug] = useState(null);
   const [listingFormData, setListingFormData] = useState(EMPTY_LISTING);
+  const [draggedUnitSlug, setDraggedUnitSlug] = useState(null);
+  const [dragOverUnitSlug, setDragOverUnitSlug] = useState(null);
+  const [savingOrder, setSavingOrder] = useState(false);
+  const [orderFeedback, setOrderFeedback] = useState('');
+  const [draggedPhotoIdx, setDraggedPhotoIdx] = useState(null);
+  const [dragOverPhotoIdx, setDragOverPhotoIdx] = useState(null);
+  const [isGalleryFileDropActive, setIsGalleryFileDropActive] = useState(false);
 
   // Blogs filter & drawer
   const [blogTagFilter, setBlogTagFilter] = useState('all');
@@ -458,53 +466,163 @@ export default function AdminDashboard() {
     }
   };
 
-  const handleListingImageUpload = async (e, type = 'gallery') => {
-    const rawFile = e.target.files?.[0];
-    if (!rawFile) return;
+  const uploadListingFiles = async (fileList, type = 'gallery') => {
+    const selectedFiles = Array.from(fileList || []).filter(
+      (f) => f && (!f.type || f.type.startsWith('image/'))
+    );
+    if (selectedFiles.length === 0) return;
+
+    const files = type === 'hero' ? [selectedFiles[0]] : selectedFiles;
+    const total = files.length;
 
     setUploading(true);
-    setStatusMessage({ text: 'Optimizing image (WebP conversion & compression)...', type: 'info' });
+    setStatusMessage({
+      text:
+        total > 1
+          ? `Optimizing & uploading ${total} photos (WebP conversion)...`
+          : 'Optimizing image (WebP conversion & compression)...',
+      type: 'info',
+    });
+
+    let uploadedCount = 0;
+    let totalBytes = 0;
+    let lastError = '';
 
     try {
-      // 1. Client-side space optimization and WebP conversion
-      const { file: optimizedFile, originalSize, optimizedSize, reductionPercent } = await preOptimizeImageClient(rawFile);
-      
-      const savedKb = Math.max(0, Math.round((originalSize - optimizedSize) / 1024));
-      setStatusMessage({ 
-        text: `Space-optimized ${reductionPercent > 0 ? `(${reductionPercent}% / ${savedKb} KB saved)` : ''}. Uploading WebP to Cloudinary...`, 
-        type: 'info' 
-      });
-
-      // 2. Transmit pre-optimized WebP
-      const uploadData = new FormData();
-      uploadData.append('file', optimizedFile);
-      uploadData.append('slug', listingFormData.slug || 'general');
-      uploadData.append('tag', type);
-
-      const res = await fetch('/api/upload', { method: 'POST', body: uploadData });
-      const data = await res.json();
-      if (data.success) {
-        if (type === 'hero') {
-          setListingFormData((prev) => ({ ...prev, cloudinaryHero: data.image }));
-        } else {
-          setListingFormData((prev) => ({
-            ...prev,
-            cloudinaryPhotos: [...prev.cloudinaryPhotos, data.image],
-          }));
-        }
+      for (let i = 0; i < total; i += 1) {
+        const rawFile = files[i];
         setStatusMessage({
-          text: `✓ WebP optimized (${data.image.format.toUpperCase()} ${Math.round(data.image.bytes / 1024)} KB) & saved to Cloudinary!`,
-          type: 'success'
+          text:
+            total > 1
+              ? `Optimizing photo ${i + 1} of ${total} (${rawFile.name})...`
+              : 'Optimizing image (WebP conversion & compression)...',
+          type: 'info',
+        });
+
+        try {
+          const { file: optimizedFile, originalSize, optimizedSize, reductionPercent } =
+            await preOptimizeImageClient(rawFile);
+
+          const savedKb = Math.max(0, Math.round((originalSize - optimizedSize) / 1024));
+          setStatusMessage({
+            text:
+              total > 1
+                ? `Uploading ${i + 1} of ${total} to Cloudinary (${reductionPercent > 0 ? `${reductionPercent}% smaller` : 'WebP'})...`
+                : `Space-optimized ${reductionPercent > 0 ? `(${reductionPercent}% / ${savedKb} KB saved)` : ''}. Uploading WebP to Cloudinary...`,
+            type: 'info',
+          });
+
+          const uploadData = new FormData();
+          uploadData.append('file', optimizedFile);
+          uploadData.append('slug', listingFormData.slug || 'general');
+          uploadData.append('tag', type);
+
+          const res = await fetch('/api/upload', { method: 'POST', body: uploadData });
+          const data = await res.json();
+          if (data.success) {
+            uploadedCount += 1;
+            totalBytes += data.image?.bytes || 0;
+            if (type === 'hero') {
+              setListingFormData((prev) => ({ ...prev, cloudinaryHero: data.image }));
+            } else {
+              setListingFormData((prev) => ({
+                ...prev,
+                cloudinaryPhotos: [...(prev.cloudinaryPhotos || []), data.image],
+              }));
+            }
+          } else {
+            lastError = data.error || 'Upload failed';
+          }
+        } catch (fileErr) {
+          console.error(fileErr);
+          lastError = fileErr?.message || 'Error optimizing or uploading image';
+        }
+      }
+
+      if (uploadedCount === total) {
+        const totalKb = Math.round(totalBytes / 1024);
+        setStatusMessage({
+          text:
+            total > 1
+              ? `✓ Uploaded ${uploadedCount} WebP photos (${totalKb} KB total) to Cloudinary!`
+              : `✓ WebP optimized (${totalKb} KB) & saved to Cloudinary!`,
+          type: 'success',
+        });
+      } else if (uploadedCount > 0) {
+        setStatusMessage({
+          text: `Uploaded ${uploadedCount} of ${total} photos (${lastError}).`,
+          type: 'error',
         });
       } else {
-        setStatusMessage({ text: `Upload failed: ${data.error}`, type: 'error' });
+        setStatusMessage({
+          text: `Upload failed: ${lastError || 'Could not upload to Cloudinary'}`,
+          type: 'error',
+        });
       }
-    } catch (err) {
-      console.error(err);
-      setStatusMessage({ text: 'Error optimizing or uploading image to Cloudinary', type: 'error' });
     } finally {
       setUploading(false);
+    }
+  };
+
+  const handleListingImageUpload = async (e, type = 'gallery') => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+    try {
+      await uploadListingFiles(files, type);
+    } finally {
       e.target.value = '';
+    }
+  };
+
+  const reorderListingGalleryPhotos = (fromIdx, toIdx) => {
+    if (fromIdx === null || toIdx === null || fromIdx === toIdx) return;
+    setListingFormData((prev) => {
+      const photos = [...(prev.cloudinaryPhotos || [])];
+      if (fromIdx < 0 || fromIdx >= photos.length || toIdx < 0 || toIdx >= photos.length) {
+        return prev;
+      }
+      const [moved] = photos.splice(fromIdx, 1);
+      photos.splice(toIdx, 0, moved);
+      return { ...prev, cloudinaryPhotos: photos };
+    });
+  };
+
+  const handleReorderListings = async (fromSlug, toSlug) => {
+    if (!fromSlug || !toSlug || fromSlug === toSlug || savingOrder) return;
+    const fromIdx = listings.findIndex((item) => item.slug === fromSlug);
+    const toIdx = listings.findIndex((item) => item.slug === toSlug);
+    if (fromIdx === -1 || toIdx === -1) return;
+
+    const previousListings = listings;
+    const reordered = [...listings];
+    const [moved] = reordered.splice(fromIdx, 1);
+    reordered.splice(toIdx, 0, moved);
+    const nextListings = reordered.map((item, idx) => ({ ...item, sortOrder: idx }));
+
+    setListings(nextListings);
+    setSavingOrder(true);
+    setOrderFeedback('Saving order…');
+
+    try {
+      const res = await fetch('/api/listings', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ order: nextListings.map((item) => item.slug) }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to save order');
+      }
+      setOrderFeedback('✓ Order saved');
+      setTimeout(() => {
+        setOrderFeedback((prev) => (prev === '✓ Order saved' ? '' : prev));
+      }, 2500);
+    } catch (err) {
+      console.error('Failed to persist listing order:', err);
+      setListings(previousListings);
+      setOrderFeedback(`Order save failed: ${err.message}`);
+    } finally {
+      setSavingOrder(false);
     }
   };
 
@@ -1116,6 +1234,18 @@ export default function AdminDashboard() {
                   <h2>Active Units</h2>
                   <span>
                     Showing <strong>{filteredListings.length}</strong> active units
+                    {orderFeedback ? (
+                      <>
+                        {' · '}
+                        <strong style={{ color: orderFeedback.startsWith('Order save failed') ? '#9e3b2e' : '#121418' }}>
+                          {orderFeedback}
+                        </strong>
+                      </>
+                    ) : searchQuery.trim() ? (
+                      ' · Clear search to drag & reorder'
+                    ) : filteredListings.length > 1 ? (
+                      ' · Drag cards to reorder'
+                    ) : null}
                   </span>
                 </div>
 
@@ -1142,17 +1272,58 @@ export default function AdminDashboard() {
               </div>
 
               <div className="admin-cards-grid">
-                {filteredListings.map((unit) => {
+                {filteredListings.map((unit, unitIndex) => {
                   const heroSrc = unit.cloudinaryHero?.publicId || unit.hero || 'cld-sample-5';
                   const isRent = unit.status === 'for-rent';
                   const liveUrl = isRent ? `/our-villas/${unit.slug}` : `/villas-for-sale/${unit.slug}`;
+                  const canReorderUnits = !searchQuery.trim() && !savingOrder && filteredListings.length > 1;
+                  const isDraggingUnit = draggedUnitSlug === unit.slug;
+                  const isDragOverUnit = dragOverUnitSlug === unit.slug && draggedUnitSlug !== unit.slug;
 
                   return (
                     <article
                       key={unit.slug}
-                      className={`admin-unit-card ${selectedListingSlug === unit.slug && isListingDrawerOpen ? 'selected' : ''}`}
+                      draggable={canReorderUnits}
+                      onDragStart={(e) => {
+                        if (!canReorderUnits) return;
+                        setDraggedUnitSlug(unit.slug);
+                        e.dataTransfer.effectAllowed = 'move';
+                        e.dataTransfer.setData('text/plain', unit.slug);
+                      }}
+                      onDragOver={(e) => {
+                        if (!canReorderUnits || !draggedUnitSlug || draggedUnitSlug === unit.slug) return;
+                        e.preventDefault();
+                        e.dataTransfer.dropEffect = 'move';
+                        if (dragOverUnitSlug !== unit.slug) setDragOverUnitSlug(unit.slug);
+                      }}
+                      onDragLeave={() => {
+                        if (dragOverUnitSlug === unit.slug) setDragOverUnitSlug(null);
+                      }}
+                      onDrop={(e) => {
+                        if (!canReorderUnits) return;
+                        e.preventDefault();
+                        const sourceSlug = draggedUnitSlug || e.dataTransfer.getData('text/plain');
+                        setDraggedUnitSlug(null);
+                        setDragOverUnitSlug(null);
+                        handleReorderListings(sourceSlug, unit.slug);
+                      }}
+                      onDragEnd={() => {
+                        setDraggedUnitSlug(null);
+                        setDragOverUnitSlug(null);
+                      }}
+                      className={`admin-unit-card ${selectedListingSlug === unit.slug && isListingDrawerOpen ? 'selected' : ''} ${isDraggingUnit ? 'is-dragging' : ''} ${isDragOverUnit ? 'is-drag-over' : ''}`}
                     >
                       <div className="admin-unit-thumb">
+                        {canReorderUnits && (
+                          <span
+                            className="admin-drag-handle"
+                            title="Drag card to change display order"
+                            aria-label={`Drag to reorder, position ${unitIndex + 1}`}
+                          >
+                            <GripVertical size={13} />
+                            <span>#{unitIndex + 1}</span>
+                          </span>
+                        )}
                         <span className="admin-unit-badge">
                           <span
                             style={{
@@ -1991,16 +2162,22 @@ export default function AdminDashboard() {
 
                 {/* Gallery Photos */}
                 <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                    <span style={{ fontSize: '12px', fontWeight: 600, color: '#555b68' }}>
-                      Gallery Photos ({listingFormData.cloudinaryPhotos?.length || 0})
-                    </span>
-                    <label className="admin-action-pill" style={{ cursor: 'pointer' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', gap: '8px' }}>
+                    <div>
+                      <span style={{ fontSize: '12px', fontWeight: 600, color: '#555b68', display: 'block' }}>
+                        Gallery Photos ({listingFormData.cloudinaryPhotos?.length || 0})
+                      </span>
+                      <span style={{ fontSize: '11px', color: '#717786' }}>
+                        Drag thumbnails to reorder · Drop or select multiple files
+                      </span>
+                    </div>
+                    <label className="admin-action-pill" style={{ cursor: 'pointer', flexShrink: 0 }}>
                       <Upload size={13} />
-                      {uploading ? 'Uploading...' : '+ Add Photo'}
+                      {uploading ? 'Uploading...' : '+ Add Photos'}
                       <input
                         type="file"
                         accept="image/*"
+                        multiple
                         disabled={uploading}
                         onChange={(e) => handleListingImageUpload(e, 'gallery')}
                         style={{ display: 'none' }}
@@ -2008,48 +2185,100 @@ export default function AdminDashboard() {
                     </label>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px' }}>
-                    {listingFormData.cloudinaryPhotos?.map((photo, idx) => (
-                      <div
-                        key={idx}
-                        style={{
-                          position: 'relative',
-                          height: '80px',
-                          borderRadius: '8px',
-                          overflow: 'hidden',
-                          border: '1px solid #e8e2d5',
-                        }}
-                      >
-                        <ListingImage
-                          src={photo.publicId || photo.url}
-                          alt="Gallery item"
-                          width={160}
-                          height={120}
-                          crop={{ type: 'auto', source: true }}
-                        />
-                        <button
-                          type="button"
-                          onClick={() => removeListingGalleryPhoto(idx)}
-                          style={{
-                            position: 'absolute',
-                            top: '4px',
-                            right: '4px',
-                            background: 'rgba(18, 19, 22, 0.8)',
-                            color: '#ffffff',
-                            border: 'none',
-                            borderRadius: '50%',
-                            width: '20px',
-                            height: '20px',
-                            cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                          }}
-                        >
-                          <X size={12} />
-                        </button>
+                  <div
+                    className={`admin-gallery-dropzone ${isGalleryFileDropActive ? 'is-file-drop' : ''}`}
+                    onDragOver={(e) => {
+                      if (draggedPhotoIdx === null && e.dataTransfer?.types?.includes('Files')) {
+                        e.preventDefault();
+                        e.dataTransfer.dropEffect = 'copy';
+                        if (!isGalleryFileDropActive) setIsGalleryFileDropActive(true);
+                      }
+                    }}
+                    onDragLeave={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget)) {
+                        setIsGalleryFileDropActive(false);
+                      }
+                    }}
+                    onDrop={(e) => {
+                      if (draggedPhotoIdx === null && e.dataTransfer?.files?.length > 0) {
+                        e.preventDefault();
+                        setIsGalleryFileDropActive(false);
+                        if (!uploading) {
+                          uploadListingFiles(e.dataTransfer.files, 'gallery');
+                        }
+                      }
+                    }}
+                  >
+                    <div className="admin-gallery-grid">
+                      {listingFormData.cloudinaryPhotos?.map((photo, idx) => {
+                        const photoKey = photo.publicId || photo.url || `photo-${idx}`;
+                        const isDraggingPhoto = draggedPhotoIdx === idx;
+                        const isDragOverPhoto = dragOverPhotoIdx === idx && draggedPhotoIdx !== idx;
+
+                        return (
+                          <div
+                            key={photoKey}
+                            draggable={!uploading}
+                            onDragStart={(e) => {
+                              if (uploading) return;
+                              setDraggedPhotoIdx(idx);
+                              e.dataTransfer.effectAllowed = 'move';
+                              e.dataTransfer.setData('text/plain', String(idx));
+                            }}
+                            onDragOver={(e) => {
+                              if (draggedPhotoIdx === null || draggedPhotoIdx === idx) return;
+                              e.preventDefault();
+                              e.stopPropagation();
+                              e.dataTransfer.dropEffect = 'move';
+                              if (dragOverPhotoIdx !== idx) setDragOverPhotoIdx(idx);
+                            }}
+                            onDragLeave={() => {
+                              if (dragOverPhotoIdx === idx) setDragOverPhotoIdx(null);
+                            }}
+                            onDrop={(e) => {
+                              if (draggedPhotoIdx === null) return;
+                              e.preventDefault();
+                              e.stopPropagation();
+                              const fromIdx = draggedPhotoIdx;
+                              setDraggedPhotoIdx(null);
+                              setDragOverPhotoIdx(null);
+                              reorderListingGalleryPhotos(fromIdx, idx);
+                            }}
+                            onDragEnd={() => {
+                              setDraggedPhotoIdx(null);
+                              setDragOverPhotoIdx(null);
+                            }}
+                            title="Drag to reorder photo"
+                            className={`admin-gallery-item ${isDraggingPhoto ? 'is-dragging' : ''} ${isDragOverPhoto ? 'is-drag-over' : ''}`}
+                          >
+                            <ListingImage
+                              src={photo.publicId || photo.url}
+                              alt={`Gallery item ${idx + 1}`}
+                              width={160}
+                              height={120}
+                              crop={{ type: 'auto', source: true }}
+                            />
+                            <span className="admin-gallery-order-pill">
+                              <GripVertical size={10} />
+                              {idx + 1}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => removeListingGalleryPhoto(idx)}
+                              className="admin-gallery-remove-btn"
+                              aria-label={`Remove photo ${idx + 1}`}
+                            >
+                              <X size={12} />
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    {(listingFormData.cloudinaryPhotos?.length || 0) === 0 && (
+                      <div className="admin-gallery-empty">
+                        Drop multiple images here or click &ldquo;+ Add Photos&rdquo;
                       </div>
-                    ))}
+                    )}
                   </div>
                 </div>
               </div>

@@ -6693,8 +6693,13 @@ h2.experience-gallery-title {
     gap: 36px;
   }
   .home-features-bar {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px 0;
+  }
+  .home-feature-cell {
+    padding: 10px 12px;
+    gap: 10px;
+    min-width: 0;
   }
   .home-feature-cell:nth-child(2n) {
     border-right: none;
@@ -6722,6 +6727,30 @@ h2.experience-gallery-title {
   }
   .newsletter-banner-section {
     padding: 48px 0 56px;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-feature-cell {
+    padding: 8px 10px;
+    gap: 8px;
+    justify-content: flex-start;
+  }
+  .home-feature-cell:nth-child(odd) {
+    padding-left: 0;
+    padding-right: 10px;
+  }
+  .home-feature-cell:nth-child(even) {
+    padding-left: 12px;
+    padding-right: 0;
+  }
+  .home-feature-icon {
+    height: 28px;
+  }
+  .home-feature-text {
+    font-size: clamp(13px, 3.6vw, 15px);
+    line-height: 1.22;
+    min-width: 0;
   }
 }
 

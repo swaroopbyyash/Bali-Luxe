@@ -14,6 +14,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import ServicesHotspots from '@/components/services/ServicesHotspots';
+import HorizontalCardSlider from '@/components/HorizontalCardSlider';
 import {
   TestimonialSlider,
   WhyChooseAccordion,
@@ -129,7 +130,13 @@ export default function ServicesPage() {
             </div>
           </div>
 
-          <div className="services-process-grid" data-reveal-group data-stagger="0.08">
+          <HorizontalCardSlider
+            itemCount={4}
+            prevLabel="Previous management phase"
+            nextLabel="Next management phase"
+            controlsLabel="Management phases slider controls"
+            revealGroup
+          >
             {[
               {
                 step: '01',
@@ -158,7 +165,7 @@ export default function ServicesPage() {
             ].map((item) => {
               const IconComp = item.icon;
               return (
-                <div key={item.step} className="services-process-card" data-reveal>
+                <div key={item.step} className="services-process-card services-process-slide" data-reveal>
                   <div className="services-process-top">
                     <span className="services-process-step">{item.step}</span>
                     <span className="services-process-icon">
@@ -170,7 +177,7 @@ export default function ServicesPage() {
                 </div>
               );
             })}
-          </div>
+          </HorizontalCardSlider>
         </div>
       </section>
 

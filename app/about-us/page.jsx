@@ -7,6 +7,7 @@ import AboutMetricsCounter from '@/components/about/AboutMetricsCounter';
 import ServicesVillasShowcase from '@/components/services/ServicesVillasShowcase';
 import AboutHeroReviewFlipper from '@/components/about/AboutHeroReviewFlipper';
 import AboutApproachSlider from '@/components/about/AboutApproachSlider';
+import HorizontalCardSlider from '@/components/HorizontalCardSlider';
 import Reveal from '@/components/motion/Reveal';
 
 const APPROACH_ITEMS = [
@@ -158,7 +159,14 @@ export default function AboutUsPage() {
             </div>
           </div>
 
-          <div className="about-values-beige-grid" data-reveal-group data-stagger="0.08">
+          <HorizontalCardSlider
+            itemCount={5}
+            trackClassName="about-values-slider-track"
+            prevLabel="Previous value"
+            nextLabel="Next value"
+            controlsLabel="Our values slider controls"
+            revealGroup
+          >
             {[
               {
                 num: '01',
@@ -201,7 +209,7 @@ export default function AboutUsPage() {
                 h: 150,
               },
             ].map((val) => (
-              <div key={val.num} className="about-value-beige-item" data-reveal>
+              <div key={val.num} className="about-value-beige-item about-value-slide" data-reveal>
                 <div className="about-value-beige-num">{val.num}</div>
                 <div className="about-value-beige-icon-wrap">
                   <Image
@@ -216,7 +224,7 @@ export default function AboutUsPage() {
                 <p className="about-value-beige-desc">{val.desc}</p>
               </div>
             ))}
-          </div>
+          </HorizontalCardSlider>
         </div>
       </section>
 

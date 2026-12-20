@@ -13109,3 +13109,53 @@ h3.bl-modal-title {
     flex: 0 0 78%;
   }
 }
+
+/* ==========================================================================
+   OUR VALUES & HOW MANAGEMENT WORKS HORIZONTAL SLIDERS
+   ========================================================================== */
+.services-process-slide {
+  flex: 0 0 calc((100% - 54px) / 4);
+  scroll-snap-align: start;
+}
+
+.about-values-slider-track {
+  gap: 0;
+  padding: 6px 0 10px;
+}
+
+.about-value-slide {
+  flex: 0 0 20%;
+  scroll-snap-align: start;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1080px) {
+  .services-process-slide {
+    flex: 0 0 clamp(260px, 44vw, 320px);
+  }
+  .about-value-slide {
+    flex: 0 0 clamp(240px, 44vw, 300px);
+  }
+  .about-values-slider-track .about-value-beige-item:not(:last-child) {
+    border-right: 1px solid rgba(23, 72, 74, 0.14);
+  }
+}
+
+@media (max-width: 640px) {
+  .services-process-slide {
+    flex: 0 0 80%;
+  }
+  .about-value-slide {
+    flex: 0 0 78%;
+  }
+  .about-values-slider-track .about-value-beige-item {
+    padding: 8px 20px;
+    border-bottom: none;
+  }
+  .about-values-slider-track .about-value-beige-item:first-child {
+    padding-left: 4px;
+  }
+  .about-values-slider-track .about-value-beige-item:not(:last-child) {
+    border-right: 1px solid rgba(23, 72, 74, 0.14) !important;
+  }
+}

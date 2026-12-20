@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 export default function HorizontalCardSlider({
   children,
   itemCount = 0,
+  trackClassName = '',
   prevLabel = 'Previous card',
   nextLabel = 'Next card',
   controlsLabel = 'Horizontal card slider controls',
@@ -35,8 +36,9 @@ export default function HorizontalCardSlider({
   const scrollByCard = (direction) => {
     const el = trackRef.current;
     if (!el) return;
-    const firstCard = el.querySelector('.about-approach-slide');
-    const step = firstCard ? firstCard.getBoundingClientRect().width + 18 : 300;
+    const firstCard = el.firstElementChild;
+    const gap = parseFloat(window.getComputedStyle(el).columnGap || window.getComputedStyle(el).gap || '18') || 0;
+    const step = firstCard ? firstCard.getBoundingClientRect().width + gap : 300;
     el.scrollBy({ left: direction * step, behavior: 'smooth' });
   };
 
@@ -45,7 +47,7 @@ export default function HorizontalCardSlider({
       <div
         ref={trackRef}
         onScroll={updateScrollState}
-        className="about-approach-slider-track"
+        className={`about-approach-slider-track ${trackClassName}`.trim()}
         {...(revealGroup ? { 'data-reveal-group': true, 'data-stagger': '0.08' } : {})}
       >
         {children}

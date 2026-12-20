@@ -1,6 +1,7 @@
 'use client';
 
 import Image from '@/components/OptimizedImage';
+import HorizontalCardSlider from '@/components/HorizontalCardSlider';
 
 const AUDIENCES = [
   {
@@ -32,9 +33,14 @@ export default function ServicesHotspots() {
         <h2 className="about-new-teal-heading">WHO OUR SERVICES ARE FOR</h2>
       </div>
 
-      <div className="services-who-grid">
+      <HorizontalCardSlider
+        itemCount={AUDIENCES.length}
+        prevLabel="Previous audience card"
+        nextLabel="Next audience card"
+        controlsLabel="Audience slider controls"
+      >
         {AUDIENCES.map((item) => (
-          <div key={item.id} className="services-who-card">
+          <div key={item.id} className="services-who-card about-approach-slide">
             <Image
               src={item.image}
               alt={item.title}
@@ -46,7 +52,7 @@ export default function ServicesHotspots() {
             <h3 className="services-who-title">{item.title}</h3>
           </div>
         ))}
-      </div>
+      </HorizontalCardSlider>
     </div>
   );
 }

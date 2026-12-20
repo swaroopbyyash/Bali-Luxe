@@ -6,7 +6,35 @@ import VantaBackground from '@/components/motion/VantaBackground';
 import AboutMetricsCounter from '@/components/about/AboutMetricsCounter';
 import ServicesVillasShowcase from '@/components/services/ServicesVillasShowcase';
 import AboutHeroReviewFlipper from '@/components/about/AboutHeroReviewFlipper';
+import AboutApproachSlider from '@/components/about/AboutApproachSlider';
 import Reveal from '@/components/motion/Reveal';
+
+const APPROACH_ITEMS = [
+  {
+    title: 'Structure',
+    desc: 'Clear systems, defined responsibilities, and consistent standards across every villa.',
+    image: '/images/about/approach/structure-clean.webp',
+    icon: '/images/about/approach/icon-structure.png',
+  },
+  {
+    title: 'Transparency',
+    desc: 'Regular reporting, open communication, and full visibility into operations and performance.',
+    image: '/images/about/approach/transparency.webp',
+    icon: '/images/about/approach/icon-transparency.png',
+  },
+  {
+    title: 'Experience',
+    desc: 'Years of on-ground operational knowledge guiding decisions, not assumptions.',
+    image: '/images/about/approach/experience.webp',
+    icon: '/images/about/approach/icon-experience.png',
+  },
+  {
+    title: 'Consistency',
+    desc: 'Reliable execution that protects both the guest experience and the owner’s investment.',
+    image: '/images/about/approach/consistency.webp',
+    icon: '/images/about/approach/icon-consistency.png',
+  },
+];
 
 export const metadata = {
   title: 'About Us — Bali Luxe Property Management',
@@ -230,58 +258,7 @@ export default function AboutUsPage() {
             <div className="about-new-center-header" style={{ marginBottom: '36px' }} data-reveal>
               <h2 className="about-new-teal-heading">OUR APPROACH</h2>
             </div>
-            <div className="services-who-grid" data-reveal-group data-stagger="0.08">
-              {[
-                {
-                  title: 'Structure',
-                  desc: 'Clear systems, defined responsibilities, and consistent standards across every villa.',
-                  image: '/images/about/approach/structure-clean.webp',
-                  icon: '/images/about/approach/icon-structure.png',
-                },
-                {
-                  title: 'Transparency',
-                  desc: 'Regular reporting, open communication, and full visibility into operations and performance.',
-                  image: '/images/about/approach/transparency.webp',
-                  icon: '/images/about/approach/icon-transparency.png',
-                },
-                {
-                  title: 'Experience',
-                  desc: 'Years of on-ground operational knowledge guiding decisions, not assumptions.',
-                  image: '/images/about/approach/experience.webp',
-                  icon: '/images/about/approach/icon-experience.png',
-                },
-                {
-                  title: 'Consistency',
-                  desc: 'Reliable execution that protects both the guest experience and the owner’s investment.',
-                  image: '/images/about/approach/consistency.webp',
-                  icon: '/images/about/approach/icon-consistency.png',
-                },
-              ].map((item) => (
-                <div key={item.title} className="services-who-card about-approach-card" data-reveal>
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 580px) 100vw, (max-width: 980px) 50vw, 25vw"
-                    className="services-who-img"
-                  />
-                  <div className="services-who-gradient" aria-hidden="true" />
-                  <Image
-                    src={item.icon}
-                    alt=""
-                    width={26}
-                    height={26}
-                    aria-hidden="true"
-                    loading="lazy"
-                    className="about-approach-subtle-icon"
-                  />
-                  <div className="about-approach-content">
-                    <h3 className="services-who-title">{item.title}</h3>
-                    <p className="about-approach-desc">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <AboutApproachSlider items={APPROACH_ITEMS} />
           </div>
         </div>
       </section>

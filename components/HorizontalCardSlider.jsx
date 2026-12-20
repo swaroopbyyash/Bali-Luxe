@@ -29,8 +29,16 @@ export default function HorizontalCardSlider({
 
   useEffect(() => {
     updateScrollState();
+    const el = trackRef.current;
+    const ro = typeof ResizeObserver !== 'undefined' && el
+      ? new ResizeObserver(updateScrollState)
+      : null;
+    if (ro && el) ro.observe(el);
     window.addEventListener('resize', updateScrollState);
-    return () => window.removeEventListener('resize', updateScrollState);
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', updateScrollState);
+    };
   }, [itemCount]);
 
   const scrollByCard = (direction) => {
@@ -43,12 +51,14 @@ export default function HorizontalCardSlider({
   };
 
   return (
-    <div className="about-approach-slider-wrap">
+    <div
+      className="about-approach-slider-wrap"
+      {...(revealGroup ? { 'data-reveal': 'fade-up' } : {})}
+    >
       <div
         ref={trackRef}
         onScroll={updateScrollState}
         className={`about-approach-slider-track ${trackClassName}`.trim()}
-        {...(revealGroup ? { 'data-reveal-group': true, 'data-stagger': '0.08' } : {})}
       >
         {children}
       </div>

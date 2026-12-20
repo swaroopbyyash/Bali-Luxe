@@ -165,7 +165,7 @@ export default function ServicesPage() {
             ].map((item) => {
               const IconComp = item.icon;
               return (
-                <div key={item.step} className="services-process-card services-process-slide" data-reveal>
+                <div key={item.step} className="services-process-card services-process-slide">
                   <div className="services-process-top">
                     <span className="services-process-step">{item.step}</span>
                     <span className="services-process-icon">

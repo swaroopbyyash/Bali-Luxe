@@ -16,7 +16,6 @@ export default function AboutApproachSlider({ items = [] }) {
         <div
           key={item.title}
           className="services-who-card about-approach-card about-approach-slide"
-          data-reveal
         >
           <Image
             src={item.image}

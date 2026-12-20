@@ -13070,7 +13070,7 @@ h3.bl-modal-title {
 .about-approach-slider-track {
   display: flex;
   gap: 18px;
-  padding: 10px 4px;
+  padding: 12px 0 26px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
@@ -13084,6 +13084,7 @@ h3.bl-modal-title {
 .about-approach-slide {
   flex: 0 0 calc((100% - 54px) / 4);
   scroll-snap-align: start;
+  box-sizing: border-box;
 }
 
 .about-approach-slider-nav {
@@ -13091,22 +13092,22 @@ h3.bl-modal-title {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin-top: 14px;
+  margin-top: 2px;
 }
 
 @media (max-width: 1024px) {
   .about-approach-slide {
-    flex: 0 0 clamp(250px, 44vw, 310px);
+    flex: 0 0 calc((100% - 18px) / 2);
   }
 }
 
 @media (max-width: 640px) {
   .about-approach-slider-track {
     gap: 14px;
-    padding: 6px 2px 10px;
+    padding: 8px 0 24px;
   }
   .about-approach-slide {
-    flex: 0 0 78%;
+    flex: 0 0 100%;
   }
 }
 
@@ -13116,11 +13117,12 @@ h3.bl-modal-title {
 .services-process-slide {
   flex: 0 0 calc((100% - 54px) / 4);
   scroll-snap-align: start;
+  box-sizing: border-box;
 }
 
 .about-values-slider-track {
   gap: 0;
-  padding: 6px 0 10px;
+  padding: 8px 0 20px;
 }
 
 .about-value-slide {
@@ -13131,10 +13133,10 @@ h3.bl-modal-title {
 
 @media (max-width: 1080px) {
   .services-process-slide {
-    flex: 0 0 clamp(260px, 44vw, 320px);
+    flex: 0 0 calc((100% - 18px) / 2);
   }
   .about-value-slide {
-    flex: 0 0 clamp(240px, 44vw, 300px);
+    flex: 0 0 50%;
   }
   .about-values-slider-track .about-value-beige-item:not(:last-child) {
     border-right: 1px solid rgba(23, 72, 74, 0.14);
@@ -13143,19 +13145,17 @@ h3.bl-modal-title {
 
 @media (max-width: 640px) {
   .services-process-slide {
-    flex: 0 0 80%;
+    flex: 0 0 100%;
   }
   .about-value-slide {
-    flex: 0 0 78%;
+    flex: 0 0 100%;
+  }
+  .about-values-slider-track {
+    gap: 14px;
   }
   .about-values-slider-track .about-value-beige-item {
-    padding: 8px 20px;
+    padding: 8px 4px;
+    border-right: none !important;
     border-bottom: none;
-  }
-  .about-values-slider-track .about-value-beige-item:first-child {
-    padding-left: 4px;
-  }
-  .about-values-slider-track .about-value-beige-item:not(:last-child) {
-    border-right: 1px solid rgba(23, 72, 74, 0.14) !important;
   }
 }

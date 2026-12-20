@@ -209,7 +209,7 @@ export default function AboutUsPage() {
                 h: 150,
               },
             ].map((val) => (
-              <div key={val.num} className="about-value-beige-item about-value-slide" data-reveal>
+              <div key={val.num} className="about-value-beige-item about-value-slide">
                 <div className="about-value-beige-num">{val.num}</div>
                 <div className="about-value-beige-icon-wrap">
                   <Image

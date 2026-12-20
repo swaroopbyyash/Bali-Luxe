@@ -13087,14 +13087,6 @@ h3.bl-modal-title {
   box-sizing: border-box;
 }
 
-.about-approach-slider-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 2px;
-}
-
 @media (max-width: 1024px) {
   .about-approach-slide {
     flex: 0 0 calc((100% - 18px) / 2);

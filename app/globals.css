@@ -13091,12 +13091,16 @@ h3.bl-modal-title {
   .about-approach-slide {
     flex: 0 0 calc((100% - 18px) / 2);
   }
+  .about-approach-slider-track .services-who-card:hover,
+  .about-approach-slider-track .services-process-card:hover {
+    transform: none;
+  }
 }
 
 @media (max-width: 640px) {
   .about-approach-slider-track {
     gap: 14px;
-    padding: 8px 0 24px;
+    padding: 8px 0 16px;
   }
   .about-approach-slide {
     flex: 0 0 100%;

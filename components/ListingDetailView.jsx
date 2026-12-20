@@ -34,6 +34,8 @@ import {
   Tv,
   Zap,
   Sparkles,
+  Wind,
+  Dumbbell,
 } from 'lucide-react';
 import OptimizedImage from '@/components/OptimizedImage';
 import ListingImage from './ListingImage';
@@ -173,7 +175,80 @@ export default function ListingDetailView({ listing, relatedListings = [], bread
 
   const secondPhoto = allPhotos.length > 1 ? allPhotos[1] : allPhotos[0];
   const locationLabel = listing.location || 'Uluwatu, Bali';
-  const typeLabel = isSale ? 'Freehold Villa' : 'Private Villa';
+  const isLandListing = Boolean(listing.isLand || listing.category === 'land' || listing.kind === 'land');
+  const typeLabel = listing.classification || (isLandListing ? 'Freehold Land' : isSale ? 'Freehold Villa' : 'Private Villa');
+  const tenureLabel = listing.tenure || (isSale ? 'Freehold / Clean Deed' : 'Verified Sanctuary');
+
+  const formatAreaValue = (val) => {
+    if (val === null || val === undefined || val === '') return '';
+    const str = String(val).trim();
+    return /(?:m²|m2|sqm|sqft|are|ha|lot)/i.test(str) ? str : `${str} m²`;
+  };
+
+  const renderAmenityIcon = (label) => {
+    const q = String(label || '').toLowerCase();
+    if (q.includes('bed')) return <Bed size={16} />;
+    if (q.includes('bath') || q.includes('shower') || q.includes('tub')) return <Bath size={16} />;
+    if (q.includes('wifi') || q.includes('wi-fi') || q.includes('internet')) return <Wifi size={16} />;
+    if (q.includes('power') || q.includes('generator') || q.includes('solar') || q.includes('electric')) return <Zap size={16} />;
+    if (q.includes('security') || q.includes('guard') || q.includes('cctv') || q.includes('safe')) return <ShieldCheck size={16} />;
+    if (q.includes('tv') || q.includes('cinema') || q.includes('sound') || q.includes('audio')) return <Tv size={16} />;
+    if (q.includes('pool') || q.includes('ocean') || q.includes('sea') || q.includes('beach') || q.includes('plunge')) return <Waves size={16} />;
+    if (q.includes('housekeeping') || q.includes('clean') || q.includes('concierge') || q.includes('staff') || q.includes('chef')) return <Sparkles size={16} />;
+    if (q.includes('park') || q.includes('car') || q.includes('garage') || q.includes('airport') || q.includes('transfer')) return <Car size={16} />;
+    if (q.includes('kitchen') || q.includes('coffee') || q.includes('dining') || q.includes('bar')) return <Coffee size={16} />;
+    if (q.includes('ac') || q.includes('air cond') || q.includes('cooling') || q.includes('breeze')) return <Wind size={16} />;
+    if (q.includes('gym') || q.includes('fitness') || q.includes('yoga') || q.includes('wellness')) return <Dumbbell size={16} />;
+    if (q.includes('view') || q.includes('rooftop') || q.includes('terrace') || q.includes('garden') || q.includes('sunset')) return <Compass size={16} />;
+    return <CheckCircle2 size={16} />;
+  };
+
+  const configuredAmenities = Array.isArray(listing.amenities)
+    ? listing.amenities.map((a) => String(a || '').trim()).filter(Boolean)
+    : [];
+
+  const displayAmenities = configuredAmenities.length > 0
+    ? configuredAmenities
+    : [
+        beds ? `${beds} Bedroom` : '1 Bedroom',
+        baths ? `${baths} Bathroom` : '1 Bathroom',
+        'Free WiFi',
+        'Power Backup',
+        '24/7 Security',
+        'Smart TV',
+        'Private Pool',
+        'Daily Housekeeping',
+      ];
+
+  const configuredMeasurements = Array.isArray(listing.measurements)
+    ? listing.measurements.filter((row) => row && row.label?.trim() && row.value?.trim())
+    : [];
+
+  const measurementRows = [
+    { l: 'Property Reference', v: listing.propertyRef?.trim() || `BL-${slug.toUpperCase()}` },
+    { l: 'Classification', v: typeLabel },
+    ...(!isLandListing || beds || baths
+      ? [{ l: 'Bedrooms & Baths', v: `${beds || 1} Beds · ${baths || 1} Baths` }]
+      : []),
+    { l: isLandListing ? 'Plot Area' : 'Living Space Area', v: formatAreaValue(area) || '200 m²' },
+    ...(listing.landArea?.trim() ? [{ l: 'Land Size', v: formatAreaValue(listing.landArea) }] : []),
+    ...(listing.buildArea?.trim() ? [{ l: 'Building Size', v: formatAreaValue(listing.buildArea) }] : []),
+    ...(listing.tenure?.trim() ? [{ l: 'Title / Ownership', v: listing.tenure.trim() }] : []),
+    ...configuredMeasurements.map((row) => ({ l: row.label.trim(), v: row.value.trim() })),
+    { l: 'Location', v: locationLabel },
+    { l: 'Management Standard', v: listing.managementStandard?.trim() || 'Managed by Bali Luxe Management HQ' },
+  ];
+
+  const configuredLocationCards = Array.isArray(listing.locationHighlights)
+    ? listing.locationHighlights.filter((c) => c && (c.title?.trim() || c.subtitle?.trim()))
+    : [];
+
+  const locationCards = configuredLocationCards.length > 0
+    ? configuredLocationCards
+    : [
+        { title: 'Prime Coastal Access', subtitle: '5–10 minutes to beach clubs & surf breaks' },
+        { title: 'Ngurah Rai Airport (DPS)', subtitle: '35–40 minutes via private chauffeur transfer' },
+      ];
 
   return (
     <div className="listing-ref-page">
@@ -342,7 +417,7 @@ export default function ListingDetailView({ listing, relatedListings = [], bread
             <div className="listing-v2-inline-specs">
               <span className="listing-v2-inline-spec">
                 <Bed size={15} />
-                <span>{beds ? `${beds} Bedroom` : 'Private Suite'}</span>
+                <span>{beds ? `${beds} Bedroom` : isLandListing ? 'Land Plot' : 'Private Suite'}</span>
               </span>
               <span className="listing-v2-inline-spec">
                 <MapPin size={15} />
@@ -350,7 +425,7 @@ export default function ListingDetailView({ listing, relatedListings = [], bread
               </span>
               <span className="listing-v2-inline-spec">
                 <ShieldCheck size={15} />
-                <span>{isSale ? 'Freehold / Clean Deed' : 'Verified Sanctuary'}</span>
+                <span>{tenureLabel}</span>
               </span>
             </div>
 
@@ -362,7 +437,9 @@ export default function ListingDetailView({ listing, relatedListings = [], bread
                   'Experience unmatched tropical luxury on the oceanfront cliffs of Uluwatu. Thoughtfully curated to provide an extraordinary sanctuary with panoramic ocean vistas, private infinity pool, and tailored management services.'}
               </p>
               <p className="listing-ref-desc-body">
-                Designed to harmonize indoor refinement with the raw natural beauty of Bali&apos;s southern coastline. High-ceilinged pavilions, hand-cut stone masonry, and unobstructed views establish this estate as one of the island&apos;s most distinguished addresses.
+                {(tagline && listing.description)
+                  ? listing.description
+                  : "Designed to harmonize indoor refinement with the raw natural beauty of Bali's southern coastline. High-ceilinged pavilions, hand-cut stone masonry, and unobstructed views establish this estate as one of the island's most distinguished addresses."}
               </p>
             </div>
 
@@ -385,38 +462,12 @@ export default function ListingDetailView({ listing, relatedListings = [], bread
               <section id="section-amenities" className="listing-v2-section-block">
                 <h2 className="listing-v2-section-heading">Amenities</h2>
                 <div className="listing-v2-amenities-grid">
-                  <div className="listing-v2-amenity-item">
-                    <Bed size={16} />
-                    <span>{beds ? `${beds} Bedroom` : '1 Bedroom'}</span>
-                  </div>
-                  <div className="listing-v2-amenity-item">
-                    <Bath size={16} />
-                    <span>{baths ? `${baths} Bathroom` : '1 Bathroom'}</span>
-                  </div>
-                  <div className="listing-v2-amenity-item">
-                    <Wifi size={16} />
-                    <span>Free WiFi</span>
-                  </div>
-                  <div className="listing-v2-amenity-item">
-                    <Zap size={16} />
-                    <span>Power Backup</span>
-                  </div>
-                  <div className="listing-v2-amenity-item">
-                    <ShieldCheck size={16} />
-                    <span>24/7 Security</span>
-                  </div>
-                  <div className="listing-v2-amenity-item">
-                    <Tv size={16} />
-                    <span>Smart TV</span>
-                  </div>
-                  <div className="listing-v2-amenity-item">
-                    <Waves size={16} />
-                    <span>Private Pool</span>
-                  </div>
-                  <div className="listing-v2-amenity-item">
-                    <Sparkles size={16} />
-                    <span>Daily Housekeeping</span>
-                  </div>
+                  {displayAmenities.map((amenity, idx) => (
+                    <div key={`${amenity}-${idx}`} className="listing-v2-amenity-item">
+                      {renderAmenityIcon(amenity)}
+                      <span>{amenity}</span>
+                    </div>
+                  ))}
                 </div>
               </section>
 
@@ -424,16 +475,9 @@ export default function ListingDetailView({ listing, relatedListings = [], bread
               <section id="section-measurement" className="listing-v2-section-block">
                 <h2 className="listing-v2-section-heading">Measurement</h2>
                 <div className="listing-v2-specs-table">
-                  {[
-                    { l: 'Property Reference', v: `BL-${slug.toUpperCase()}` },
-                    { l: 'Classification', v: typeLabel },
-                    { l: 'Bedrooms & Baths', v: `${beds || 1} Beds · ${baths || 1} Baths` },
-                    { l: 'Living Space Area', v: area ? `${area} m²` : '200 m²' },
-                    { l: 'Location', v: locationLabel },
-                    { l: 'Management Standard', v: 'Managed by Bali Luxe Management HQ' },
-                  ].map((row, i) => (
+                  {measurementRows.map((row, i) => (
                     <div
-                      key={row.l}
+                      key={`${row.l}-${i}`}
                       className={`listing-v2-spec-row ${i % 2 === 1 ? 'alt' : ''}`}
                     >
                       <span className="listing-v2-spec-lbl">{row.l}</span>
@@ -447,17 +491,16 @@ export default function ListingDetailView({ listing, relatedListings = [], bread
               <section id="section-location" className="listing-v2-section-block">
                 <h2 className="listing-v2-section-heading">Location</h2>
                 <p style={{ fontSize: '14.5px', color: 'var(--muted)', lineHeight: 1.7, marginBottom: '16px' }}>
-                  Situated in {locationLabel} — close to beaches, dining, and private beach clubs with direct Bali Luxe on-island concierge support.
+                  {listing.locationDescription?.trim() ||
+                    `Situated in ${locationLabel} — close to beaches, dining, and private beach clubs with direct Bali Luxe on-island concierge support.`}
                 </p>
                 <div className="listing-v2-location-cards">
-                  <div className="listing-v2-loc-card">
-                    <div className="listing-v2-loc-title">Prime Coastal Access</div>
-                    <div className="listing-v2-loc-sub">5–10 minutes to beach clubs &amp; surf breaks</div>
-                  </div>
-                  <div className="listing-v2-loc-card">
-                    <div className="listing-v2-loc-title">Ngurah Rai Airport (DPS)</div>
-                    <div className="listing-v2-loc-sub">35–40 minutes via private chauffeur transfer</div>
-                  </div>
+                  {locationCards.map((card, idx) => (
+                    <div key={`${card.title || 'loc'}-${idx}`} className="listing-v2-loc-card">
+                      <div className="listing-v2-loc-title">{card.title}</div>
+                      <div className="listing-v2-loc-sub">{card.subtitle}</div>
+                    </div>
+                  ))}
                 </div>
               </section>
 
@@ -547,7 +590,7 @@ export default function ListingDetailView({ listing, relatedListings = [], bread
                           <ShieldCheck size={12} />
                           <span>Title</span>
                         </span>
-                        <div className="listing-ref-static-val">Freehold</div>
+                        <div className="listing-ref-static-val">{listing.tenure?.trim() || 'Freehold'}</div>
                       </div>
                     ) : (
                       <button

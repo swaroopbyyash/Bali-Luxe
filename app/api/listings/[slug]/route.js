@@ -49,6 +49,7 @@ export async function PUT(request, { params }) {
       return NextResponse.json({ success: false, error: 'Listing not found' }, { status: 404 });
     }
 
+    revalidatePath('/');
     revalidatePath('/our-villas');
     revalidatePath('/villas-for-sale');
     revalidatePath('/invest-in-bali');
@@ -75,6 +76,7 @@ export async function DELETE(request, { params }) {
       return NextResponse.json({ success: false, error: 'Listing not found' }, { status: 404 });
     }
 
+    revalidatePath('/');
     revalidatePath('/our-villas');
     revalidatePath('/villas-for-sale');
     revalidatePath('/invest-in-bali');

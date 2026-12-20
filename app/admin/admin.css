@@ -1034,3 +1034,107 @@ body:has(.admin-shell) main {
   background: var(--admin-surface);
 }
 
+/* Structured Editor Sections (Amenities, Measurement, Location) */
+.admin-form-section {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius-card);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.admin-form-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.admin-form-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--admin-text);
+}
+
+.admin-form-section-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--admin-text-muted);
+  margin-top: 2px;
+}
+
+.admin-amenity-chips,
+.admin-amenity-custom-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.admin-amenity-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--admin-border-strong);
+  background: var(--admin-surface-subtle);
+  color: var(--admin-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--dur-fast) ease;
+}
+
+.admin-amenity-chip:hover {
+  border-color: var(--admin-text);
+  color: var(--admin-text);
+}
+
+.admin-amenity-chip.active {
+  background: var(--admin-accent);
+  border-color: var(--admin-accent);
+  color: #ffffff;
+}
+
+.admin-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.85;
+}
+
+.admin-repeat-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.admin-repeat-remove {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--admin-radius-inner);
+  border: 1px solid var(--admin-border-strong);
+  background: var(--admin-surface-subtle);
+  color: var(--admin-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.admin-repeat-remove:hover {
+  border-color: var(--admin-danger);
+  color: var(--admin-danger);
+}
+

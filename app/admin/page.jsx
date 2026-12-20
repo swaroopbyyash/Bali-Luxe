@@ -40,7 +40,8 @@ import {
   Copy,
   Check,
   RefreshCw,
-  GripVertical
+  GripVertical,
+  MapPin
 } from 'lucide-react';
 import { preOptimizeImageClient } from '@/lib/client-image-optimizer';
 import BookingCalendar from '@/components/BookingCalendar';
@@ -57,15 +58,48 @@ function slugify(text) {
     .replace(/-+$/, '');
 }
 
+const PRESET_AMENITIES = [
+  'Free WiFi',
+  'Private Pool',
+  'Air Conditioning',
+  'Daily Housekeeping',
+  'Power Backup',
+  '24/7 Security',
+  'Smart TV',
+  'Private Parking',
+  'Equipped Kitchen',
+  'Ocean View',
+  'Concierge Service',
+  'Airport Transfer',
+];
+
+const DEFAULT_LOCATION_HIGHLIGHTS = [
+  { title: 'Prime Coastal Access', subtitle: '5–10 minutes to beach clubs & surf breaks' },
+  { title: 'Ngurah Rai Airport (DPS)', subtitle: '35–40 minutes via private chauffeur transfer' },
+];
+
 const EMPTY_LISTING = {
   title: '',
   slug: '',
   status: 'for-rent',
   price: '',
+  location: 'Uluwatu, Bali',
   beds: '',
   baths: '',
   area: '',
+  landArea: '',
+  buildArea: '',
+  isLand: false,
   tagline: '',
+  description: '',
+  propertyRef: '',
+  classification: '',
+  tenure: '',
+  managementStandard: '',
+  measurements: [],
+  amenities: [],
+  locationDescription: '',
+  locationHighlights: [],
   isGuestFavorite: true,
   rating: '4.92',
   reviewCount: '131',
@@ -124,6 +158,7 @@ export default function AdminDashboard() {
   const [draggedPhotoIdx, setDraggedPhotoIdx] = useState(null);
   const [dragOverPhotoIdx, setDragOverPhotoIdx] = useState(null);
   const [isGalleryFileDropActive, setIsGalleryFileDropActive] = useState(false);
+  const [customAmenityInput, setCustomAmenityInput] = useState('');
 
   // Blogs filter & drawer
   const [blogTagFilter, setBlogTagFilter] = useState('all');
@@ -382,15 +417,37 @@ export default function AdminDashboard() {
   // ── Listing Actions ──
   const handleEditListing = (item) => {
     setSelectedListingSlug(item.slug);
+    setCustomAmenityInput('');
     setListingFormData({
       title: item.title || '',
       slug: item.slug || '',
       status: item.status || 'for-rent',
       price: item.price || '',
+      location: item.location || 'Uluwatu, Bali',
       beds: item.beds ?? '',
       baths: item.baths ?? '',
       area: item.area || '',
+      landArea: item.landArea || '',
+      buildArea: item.buildArea || '',
+      isLand: Boolean(item.isLand || item.category === 'land' || item.kind === 'land'),
       tagline: item.tagline || '',
+      description: item.description || '',
+      propertyRef: item.propertyRef || '',
+      classification: item.classification || '',
+      tenure: item.tenure || '',
+      managementStandard: item.managementStandard || '',
+      measurements: Array.isArray(item.measurements)
+        ? item.measurements.map((m) => ({ label: m.label || '', value: m.value || '' }))
+        : [],
+      amenities: Array.isArray(item.amenities) ? [...item.amenities] : [],
+      locationDescription: item.locationDescription || '',
+      locationHighlights: Array.isArray(item.locationHighlights)
+        ? item.locationHighlights.map((h) => ({ title: h.title || '', subtitle: h.subtitle || '' }))
+        : [],
+      isGuestFavorite: item.isGuestFavorite !== false,
+      rating: item.rating ?? '4.92',
+      reviewCount: item.reviewCount ?? '131',
+      reviewNote: item.reviewNote || '',
       cloudinaryHero: item.cloudinaryHero || null,
       cloudinaryPhotos: item.cloudinaryPhotos || [],
     });
@@ -401,20 +458,102 @@ export default function AdminDashboard() {
   const handleCreateNewListing = () => {
     const newSlug = `villa-${Date.now().toString().slice(-4)}`;
     setSelectedListingSlug('__new__');
+    setCustomAmenityInput('');
     setListingFormData({
+      ...EMPTY_LISTING,
       title: 'New Luxury Villa',
       slug: newSlug,
       status: 'for-rent',
       price: 'IDR 30M / month',
+      location: 'Uluwatu, Bali',
       beds: 3,
       baths: 3,
       area: '250 m²',
       tagline: 'Private ocean view villa sanctuary in Uluwatu',
-      cloudinaryHero: null,
-      cloudinaryPhotos: [],
+      amenities: ['Private Pool', 'Free WiFi', 'Air Conditioning', 'Daily Housekeeping', 'Power Backup', '24/7 Security'],
+      locationHighlights: DEFAULT_LOCATION_HIGHLIGHTS.map((h) => ({ ...h })),
     });
     setStatusMessage({ text: '', type: '' });
     setIsListingDrawerOpen(true);
+  };
+
+  const toggleAmenity = (label) => {
+    setListingFormData((prev) => {
+      const current = Array.isArray(prev.amenities) ? prev.amenities : [];
+      const exists = current.some((a) => a.toLowerCase() === label.toLowerCase());
+      return {
+        ...prev,
+        amenities: exists
+          ? current.filter((a) => a.toLowerCase() !== label.toLowerCase())
+          : [...current, label],
+      };
+    });
+  };
+
+  const addCustomAmenity = () => {
+    const trimmed = customAmenityInput.trim();
+    if (!trimmed) return;
+    setListingFormData((prev) => {
+      const current = Array.isArray(prev.amenities) ? prev.amenities : [];
+      if (current.some((a) => a.toLowerCase() === trimmed.toLowerCase())) {
+        return prev;
+      }
+      return { ...prev, amenities: [...current, trimmed] };
+    });
+    setCustomAmenityInput('');
+  };
+
+  const removeAmenity = (index) => {
+    setListingFormData((prev) => ({
+      ...prev,
+      amenities: (prev.amenities || []).filter((_, i) => i !== index),
+    }));
+  };
+
+  const addMeasurementRow = () => {
+    setListingFormData((prev) => ({
+      ...prev,
+      measurements: [...(prev.measurements || []), { label: '', value: '' }],
+    }));
+  };
+
+  const updateMeasurementRow = (index, field, val) => {
+    setListingFormData((prev) => ({
+      ...prev,
+      measurements: (prev.measurements || []).map((row, i) =>
+        i === index ? { ...row, [field]: val } : row
+      ),
+    }));
+  };
+
+  const removeMeasurementRow = (index) => {
+    setListingFormData((prev) => ({
+      ...prev,
+      measurements: (prev.measurements || []).filter((_, i) => i !== index),
+    }));
+  };
+
+  const addLocationHighlight = () => {
+    setListingFormData((prev) => ({
+      ...prev,
+      locationHighlights: [...(prev.locationHighlights || []), { title: '', subtitle: '' }],
+    }));
+  };
+
+  const updateLocationHighlight = (index, field, val) => {
+    setListingFormData((prev) => ({
+      ...prev,
+      locationHighlights: (prev.locationHighlights || []).map((card, i) =>
+        i === index ? { ...card, [field]: val } : card
+      ),
+    }));
+  };
+
+  const removeLocationHighlight = (index) => {
+    setListingFormData((prev) => ({
+      ...prev,
+      locationHighlights: (prev.locationHighlights || []).filter((_, i) => i !== index),
+    }));
   };
 
   const handleSaveListing = async (e) => {
@@ -427,10 +566,21 @@ export default function AdminDashboard() {
       const endpoint = isNew ? '/api/listings' : `/api/listings/${listingFormData.slug}`;
       const method = isNew ? 'POST' : 'PUT';
 
+      const payload = {
+        ...listingFormData,
+        amenities: (listingFormData.amenities || []).map((a) => String(a).trim()).filter(Boolean),
+        measurements: (listingFormData.measurements || [])
+          .map((m) => ({ label: m.label?.trim() || '', value: m.value?.trim() || '' }))
+          .filter((m) => m.label && m.value),
+        locationHighlights: (listingFormData.locationHighlights || [])
+          .map((h) => ({ title: h.title?.trim() || '', subtitle: h.subtitle?.trim() || '' }))
+          .filter((h) => h.title || h.subtitle),
+      };
+
       const res = await fetch(endpoint, {
         method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(listingFormData),
+        body: JSON.stringify(payload),
       });
 
       const data = await res.json();
@@ -1351,7 +1501,9 @@ export default function AdminDashboard() {
                         </div>
 
                         <div className="admin-unit-loc">
-                          {unit.tagline || 'Uluwatu, Bali • Private Sanctuary'}
+                          {unit.location
+                            ? `${unit.location}${unit.tagline ? ` • ${unit.tagline}` : ''}`
+                            : unit.tagline || 'Uluwatu, Bali • Private Sanctuary'}
                         </div>
 
                         <div className="admin-unit-specs">
@@ -2028,13 +2180,13 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="admin-form-group">
-                  <label>Area / Footprint</label>
+                  <label>Location</label>
                   <input
                     type="text"
                     className="admin-form-input"
-                    value={listingFormData.area}
-                    placeholder="e.g. 200 m²"
-                    onChange={(e) => setListingFormData({ ...listingFormData, area: e.target.value })}
+                    value={listingFormData.location}
+                    placeholder="e.g. Melasti, Uluwatu, Bali"
+                    onChange={(e) => setListingFormData({ ...listingFormData, location: e.target.value })}
                   />
                 </div>
 
@@ -2059,13 +2211,336 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="admin-form-group" style={{ gridColumn: 'span 2' }}>
-                  <label>Tagline &amp; Description</label>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={Boolean(listingFormData.isLand)}
+                      onChange={(e) => setListingFormData({ ...listingFormData, isLand: e.target.checked })}
+                      style={{ width: '16px', height: '16px', accentColor: 'var(--admin-text)' }}
+                    />
+                    <span>Land / Plot Listing (categorized under Land on Sales page)</span>
+                  </label>
+                </div>
+
+                <div className="admin-form-group" style={{ gridColumn: 'span 2' }}>
+                  <label>Headline Tagline</label>
+                  <textarea
+                    rows={2}
+                    className="admin-form-input"
+                    value={listingFormData.tagline}
+                    placeholder="Short lead summary shown below property specs"
+                    onChange={(e) => setListingFormData({ ...listingFormData, tagline: e.target.value })}
+                  />
+                </div>
+
+                <div className="admin-form-group" style={{ gridColumn: 'span 2' }}>
+                  <label>Extended Overview Description</label>
                   <textarea
                     rows={3}
                     className="admin-form-input"
-                    value={listingFormData.tagline}
-                    onChange={(e) => setListingFormData({ ...listingFormData, tagline: e.target.value })}
+                    value={listingFormData.description}
+                    placeholder="Optional detailed paragraph shown below tagline on the property page..."
+                    onChange={(e) => setListingFormData({ ...listingFormData, description: e.target.value })}
                   />
+                </div>
+
+                {/* Section: Amenities */}
+                <div className="admin-form-section" style={{ gridColumn: 'span 2' }}>
+                  <div className="admin-form-section-head">
+                    <div>
+                      <span className="admin-form-section-title">
+                        <Sparkles size={14} /> Amenities ({listingFormData.amenities?.length || 0})
+                      </span>
+                      <span className="admin-form-section-sub">
+                        Toggle quick amenities or add custom items (leave empty for default villa amenities)
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      className="admin-action-pill"
+                      onClick={() =>
+                        setListingFormData((prev) => ({
+                          ...prev,
+                          amenities: PRESET_AMENITIES.slice(0, 6),
+                        }))
+                      }
+                    >
+                      Load Defaults
+                    </button>
+                  </div>
+
+                  <div className="admin-amenity-chips">
+                    {PRESET_AMENITIES.map((amenity) => {
+                      const active = (listingFormData.amenities || []).some(
+                        (a) => a.toLowerCase() === amenity.toLowerCase()
+                      );
+                      return (
+                        <button
+                          key={amenity}
+                          type="button"
+                          onClick={() => toggleAmenity(amenity)}
+                          className={`admin-amenity-chip ${active ? 'active' : ''}`}
+                        >
+                          {active && <Check size={12} />}
+                          <span>{amenity}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {(listingFormData.amenities || []).filter(
+                    (a) => !PRESET_AMENITIES.some((p) => p.toLowerCase() === a.toLowerCase())
+                  ).length > 0 && (
+                    <div className="admin-amenity-custom-list">
+                      {(listingFormData.amenities || []).map((amenity, idx) => {
+                        const isPreset = PRESET_AMENITIES.some(
+                          (p) => p.toLowerCase() === amenity.toLowerCase()
+                        );
+                        if (isPreset) return null;
+                        return (
+                          <span key={`${amenity}-${idx}`} className="admin-amenity-chip active">
+                            <span>{amenity}</span>
+                            <button
+                              type="button"
+                              onClick={() => removeAmenity(idx)}
+                              aria-label={`Remove ${amenity}`}
+                              className="admin-chip-remove"
+                            >
+                              <X size={11} />
+                            </button>
+                          </span>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  <div style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
+                    <input
+                      type="text"
+                      className="admin-form-input"
+                      value={customAmenityInput}
+                      placeholder="Add custom amenity (e.g. Rooftop Deck, Ice Bath)"
+                      onChange={(e) => setCustomAmenityInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          addCustomAmenity();
+                        }
+                      }}
+                    />
+                    <button
+                      type="button"
+                      onClick={addCustomAmenity}
+                      className="admin-action-pill"
+                      style={{ flexShrink: 0, padding: '0 14px' }}
+                    >
+                      <Plus size={13} /> Add
+                    </button>
+                  </div>
+                </div>
+
+                {/* Section: Measurement & Specifications */}
+                <div className="admin-form-section" style={{ gridColumn: 'span 2' }}>
+                  <div className="admin-form-section-head">
+                    <div>
+                      <span className="admin-form-section-title">
+                        <Maximize2 size={14} /> Measurement &amp; Specifications
+                      </span>
+                      <span className="admin-form-section-sub">
+                        Controls the Measurement table &amp; title badges on the property page
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={addMeasurementRow}
+                      className="admin-action-pill"
+                    >
+                      <Plus size={13} /> Add Row
+                    </button>
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
+                    <div className="admin-form-group">
+                      <label>Living Space / Area</label>
+                      <input
+                        type="text"
+                        className="admin-form-input"
+                        value={listingFormData.area}
+                        placeholder="e.g. 250 m²"
+                        onChange={(e) => setListingFormData({ ...listingFormData, area: e.target.value })}
+                      />
+                    </div>
+                    <div className="admin-form-group">
+                      <label>Land Size</label>
+                      <input
+                        type="text"
+                        className="admin-form-input"
+                        value={listingFormData.landArea}
+                        placeholder="e.g. 400 m²"
+                        onChange={(e) => setListingFormData({ ...listingFormData, landArea: e.target.value })}
+                      />
+                    </div>
+                    <div className="admin-form-group">
+                      <label>Building Size</label>
+                      <input
+                        type="text"
+                        className="admin-form-input"
+                        value={listingFormData.buildArea}
+                        placeholder="e.g. 280 m²"
+                        onChange={(e) => setListingFormData({ ...listingFormData, buildArea: e.target.value })}
+                      />
+                    </div>
+                    <div className="admin-form-group">
+                      <label>Property Reference</label>
+                      <input
+                        type="text"
+                        className="admin-form-input"
+                        value={listingFormData.propertyRef}
+                        placeholder={`BL-${(listingFormData.slug || 'UNIT').toUpperCase()}`}
+                        onChange={(e) => setListingFormData({ ...listingFormData, propertyRef: e.target.value })}
+                      />
+                    </div>
+                    <div className="admin-form-group">
+                      <label>Classification</label>
+                      <input
+                        type="text"
+                        className="admin-form-input"
+                        value={listingFormData.classification}
+                        placeholder={listingFormData.status === 'for-sale' ? 'Freehold Villa' : 'Private Villa'}
+                        onChange={(e) => setListingFormData({ ...listingFormData, classification: e.target.value })}
+                      />
+                    </div>
+                    <div className="admin-form-group">
+                      <label>Title / Ownership</label>
+                      <input
+                        type="text"
+                        className="admin-form-input"
+                        value={listingFormData.tenure}
+                        placeholder={listingFormData.status === 'for-sale' ? 'Freehold / Clean Deed' : 'Verified Sanctuary'}
+                        onChange={(e) => setListingFormData({ ...listingFormData, tenure: e.target.value })}
+                      />
+                    </div>
+                    <div className="admin-form-group" style={{ gridColumn: 'span 2' }}>
+                      <label>Management Standard</label>
+                      <input
+                        type="text"
+                        className="admin-form-input"
+                        value={listingFormData.managementStandard}
+                        placeholder="Managed by Bali Luxe Management HQ"
+                        onChange={(e) => setListingFormData({ ...listingFormData, managementStandard: e.target.value })}
+                      />
+                    </div>
+                  </div>
+
+                  {(listingFormData.measurements || []).length > 0 && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '12px' }}>
+                      {(listingFormData.measurements || []).map((row, idx) => (
+                        <div key={idx} className="admin-repeat-row">
+                          <input
+                            type="text"
+                            className="admin-form-input"
+                            value={row.label}
+                            placeholder="Label (e.g. Pool Size)"
+                            onChange={(e) => updateMeasurementRow(idx, 'label', e.target.value)}
+                          />
+                          <input
+                            type="text"
+                            className="admin-form-input"
+                            value={row.value}
+                            placeholder="Value (e.g. 12m × 4m Infinity)"
+                            onChange={(e) => updateMeasurementRow(idx, 'value', e.target.value)}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => removeMeasurementRow(idx)}
+                            className="admin-repeat-remove"
+                            aria-label="Remove measurement row"
+                          >
+                            <X size={14} />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Section: Location Details & Proximity Highlights */}
+                <div className="admin-form-section" style={{ gridColumn: 'span 2' }}>
+                  <div className="admin-form-section-head">
+                    <div>
+                      <span className="admin-form-section-title">
+                        <MapPin size={14} /> Location Section &amp; Highlights
+                      </span>
+                      <span className="admin-form-section-sub">
+                        Edit area summary &amp; proximity cards shown under Location
+                      </span>
+                    </div>
+                    <div style={{ display: 'flex', gap: '6px' }}>
+                      {(listingFormData.locationHighlights || []).length === 0 && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setListingFormData((prev) => ({
+                              ...prev,
+                              locationHighlights: DEFAULT_LOCATION_HIGHLIGHTS.map((h) => ({ ...h })),
+                            }))
+                          }
+                          className="admin-action-pill"
+                        >
+                          Load Defaults
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={addLocationHighlight}
+                        className="admin-action-pill"
+                      >
+                        <Plus size={13} /> Add Card
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="admin-form-group" style={{ marginBottom: '10px' }}>
+                    <label>Location Overview Text</label>
+                    <textarea
+                      rows={2}
+                      className="admin-form-input"
+                      value={listingFormData.locationDescription}
+                      placeholder={`Situated in ${listingFormData.location || 'Uluwatu, Bali'} — close to beaches, dining, and private beach clubs with direct Bali Luxe concierge support.`}
+                      onChange={(e) => setListingFormData({ ...listingFormData, locationDescription: e.target.value })}
+                    />
+                  </div>
+
+                  {(listingFormData.locationHighlights || []).length > 0 && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      {(listingFormData.locationHighlights || []).map((card, idx) => (
+                        <div key={idx} className="admin-repeat-row">
+                          <input
+                            type="text"
+                            className="admin-form-input"
+                            value={card.title}
+                            placeholder="Title (e.g. Prime Coastal Access)"
+                            onChange={(e) => updateLocationHighlight(idx, 'title', e.target.value)}
+                          />
+                          <input
+                            type="text"
+                            className="admin-form-input"
+                            value={card.subtitle}
+                            placeholder="Distance / Detail (e.g. 5 mins to Melasti Beach)"
+                            onChange={(e) => updateLocationHighlight(idx, 'subtitle', e.target.value)}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => removeLocationHighlight(idx)}
+                            className="admin-repeat-remove"
+                            aria-label="Remove location highlight"
+                          >
+                            <X size={14} />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Guest Favourite / Review Tag Controls */}
